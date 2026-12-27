@@ -5,9 +5,11 @@
   <base target="_top">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <title>Lab Panel — PPHH</title>
   <link rel="icon" href="https://drive.google.com/uc?export=download&amp;id=1KD_hrcM-FqwK6XQDVuy9yazCw_xNcjWE&amp;format=png">
-  <script>window.SIMLAB_API = "https://script.google.com/a/unhas.ac.id/macros/s/AKfycbxP0e4-bnroST1Fvi1f9bS9p1FgoHVpimq03kXGP1oMGftzhduaCqcjGUDGJld0CXcfYA/exec"; window.SIMLAB_DIBANGUN = "2026-12-27 16:13";</script>
+  <script>window.SIMLAB_API = "https://script.google.com/a/unhas.ac.id/macros/s/AKfycbxP0e4-bnroST1Fvi1f9bS9p1FgoHVpimq03kXGP1oMGftzhduaCqcjGUDGJld0CXcfYA/exec"; window.SIMLAB_DIBANGUN = "2026-12-27 17:59";</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -649,6 +651,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 tr.sk-saya td{background:#fffbeb}.ts-n{padding:8px 10px;border-bottom:1px solid var(--line)}.ts-n.baru{background:#eff6ff;border-left:3px solid #2563eb}
 .agp-f{padding:16px}
 .gh-versi{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:flex;gap:10px;align-items:center;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.gh-versi span{flex:1}
+.kc-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kc-g div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.kc-g span{display:block;font-size:11px;color:var(--muted)}.kc-g b{font-size:15px}.kc-t td,.kc-t th{padding:5px 8px;font-size:12px}
 </style>
 
 </head>
@@ -702,7 +705,7 @@ const STAFF = ['ADMIN', 'PENGELOLA'];
 const isStaff = () => !!S.user && (STAFF.includes(S.user.role) || !!S.user.kepalaLab || !!S.user.laboran);
 const peranLab = () => !!S.user && (!!S.user.kepalaLab || !!S.user.laboran);
 const isAdmin = () => !!S.user && S.user.role === 'ADMIN';
-const VERSI_INDEX = '3.32.0';
+const VERSI_INDEX = '3.33.0';
 const ROLE_LABEL = { ADMIN: 'Admin', PENGELOLA: 'Pengelola Lab', DOSEN: 'Dosen', MAHASISWA: 'Mahasiswa', TAMU: 'Tamu' };
 
 const store = {
@@ -766,7 +769,19 @@ function emptyBox(msg, icon) { return `<div class="empty">${ic(icon || 'inbox')}
 
 let busyN = 0;
 function busy(on) { busyN += on ? 1 : -1; const el = $('#busy'); if (el) el.classList.toggle('hidden', busyN <= 0); }
+const PERF = { mulai: Date.now(), aksi: {}, log: [], boot: {} };
+function catatPerf(a, total, r) {
+  const sv = r && typeof r.ms === 'number' ? r.ms : null;
+  const x = PERF.aksi[a] || (PERF.aksi[a] = { n: 0, total: 0, server: 0, nS: 0, maks: 0, ck: 0, cl: 0 });
+  x.n++; x.total += total; x.maks = Math.max(x.maks, total);
+  if (sv !== null) { x.server += sv; x.nS++; x.ck += r.ck || 0; x.cl += r.cl || 0; }
+  PERF.log.unshift({ a: a, total: total, server: sv, at: Date.now() }); if (PERF.log.length > 60) PERF.log.length = 60;
+}
 function rpc(action, payload, token) {
+  const t0 = Date.now();
+  return rpc0(action, payload, token).then(r => { catatPerf(action, Date.now() - t0, r); return r; });
+}
+function rpc0(action, payload, token) {
   if (!MODE_GH) return new Promise((res, rej) => { google.script.run.withSuccessHandler(res).withFailureHandler(rej).api(action, payload || {}, token); });
   return fetch(window.SIMLAB_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload || {}, token: token || '' }) })
     .then(r => { if (!r.ok) throw new Error('Server membalas kode ' + r.status + '.'); return r.json(); })
@@ -776,7 +791,7 @@ function call(action, payload) {
   busy(true);
   return rpc(action, payload, S.token).then(r => {
     busy(false);
-    if (r && r.ok) return r.data;
+    if (r && r.ok) { if (action === 'init') simpanInitLokal(r.data); return r.data; }
     if (r && r.auth && S.token) { toast(r.error, 'err'); clearSession(); renderPublic(); }
     throw new Error(r ? r.error : 'Gagal menghubungi server.');
   }, e => { busy(false); throw new Error(e && e.message ? e.message : 'Koneksi ke server gagal.'); });
@@ -994,7 +1009,42 @@ const STATUS = {
 };
 function badge(st) { const b = STATUS[st] || ['', st || '-']; return `<span class="badge ${b[0]}">${esc(b[1])}</span>`; }
 
-function saveSession(token, user) { S.token = token; S.user = user; store.set('simlab_t', token); }
+function sidikToken(t) { return t ? String(t).slice(0, 16) : ''; }
+function bacaInitLokal() {
+  try {
+    const o = JSON.parse(localStorage.getItem('simlab_init') || 'null');
+    if (!o || o.v !== VERSI_INDEX || o.tok !== sidikToken(S.token) || !o.d || Date.now() - o.at > 7 * 864e5) return null;
+    return o.d;
+  } catch (e) { return null; }
+}
+function simpanInitLokal(d) {
+  try {
+    const t = JSON.stringify({ v: VERSI_INDEX, tok: sidikToken(S.token), at: Date.now(), d: d });
+    if (t.length < 2500000) localStorage.setItem('simlab_init', t);
+  } catch (e) { }
+}
+function segarkanInit() {
+  const t0 = Date.now();
+  rpc('init', {}, S.token).then(r => {
+    if (!r || !r.ok) return;
+    PERF.boot.initLatar = Date.now() - t0;
+    const lama = S.user, baru = r.data.user;
+    S.init = r.data; simpanInitLokal(r.data);
+    if (S.init.app && S.init.app.url) APP_URL = S.init.app.url;
+    aturFotoMaks(S.init.fotoMaksKB);
+    const khusus = PARAMS.layar || PARAMS.logbook || PARAMS.bukutamu || PARAMS.penelitian || PARAMS.verif || PARAMS.quiz || PARAMS.hadir || PARAMS.alat || ['mutu', 'sempro', 'dana', 'agenda'].indexOf(PARAMS.p) >= 0;
+    const kunci = u => u ? [u.id, u.role, !!u.kepalaLab, !!u.laboran, !!u.mustChange].join('|') : '';
+    if (kunci(lama) !== kunci(baru)) {
+      S.user = baru;
+      if (S.token && !baru) clearSession();
+      if (khusus) return;
+      if (S.user) return startApp();
+      return renderPublic(PARAMS.p || '');
+    }
+    if (baru && S.user) Object.assign(S.user, baru);
+  }).catch(() => { });
+}
+function saveSession(token, user) { S.token = token; S.user = user; store.set('simlab_t', token); if (S.init && user) simpanInitLokal(Object.assign({}, S.init, { user: user })); }
 function clearSession() { S.token = null; S.user = null; store.del('simlab_t'); }
 
 async function boot() {
@@ -1004,8 +1054,13 @@ async function boot() {
   }
   const msg = document.getElementById('boot-msg');
   const t1 = setTimeout(() => { if (msg) msg.textContent = 'Menghubungi server… (pemuatan pertama bisa memakan 5–15 detik)'; }, 4000);
+  const lok = bacaInitLokal();
   try {
-    S.init = await call('init', {}); aturFotoMaks(S.init.fotoMaksKB);
+    const t0 = Date.now();
+    if (lok) { S.init = lok; PERF.boot = { dariCache: true, init: 0 }; }
+    else { S.init = await call('init', {}); PERF.boot = { dariCache: false, init: Date.now() - t0 }; simpanInitLokal(S.init); }
+    PERF.boot.siap = Math.round(performance.now());
+    aturFotoMaks(S.init.fotoMaksKB);
     if (S.init.app && S.init.app.url) APP_URL = S.init.app.url;
     setTimeout(cekVersiGithub, 1500);
     clearTimeout(t1);
@@ -1016,6 +1071,7 @@ async function boot() {
     clearTimeout(t1);
     return window.__bootFail('Server mengembalikan error:\n' + e.message + '\n\nBila pesan menyebut sheet belum ada, jalankan setup() dari editor Apps Script lalu buat Versi baru pada deployment.');
   }
+  if (lok) setTimeout(segarkanInit, 0);
   if (PARAMS.layar) return renderLayar();
   if (PARAMS.logbook) return renderLogbook(PARAMS.logbook);
   if (PARAMS.bukutamu) return renderBukuTamu(PARAMS.bukutamu);
@@ -3077,8 +3133,9 @@ VIEWS.pengaturan = async v => {
       <button class="btn primary">${ic('save')} Simpan pengaturan</button></form></div>
     <div><div class="card"><h3>${ic('link')} URL aplikasi</h3><p class="small" style="word-break:break-all">${esc(APP_URL || '-')}</p><p class="xs muted">Alamat untuk QR code, tautan email, dan verifikasi surat (atur di kartu GitHub Pages).</p></div>
     <div class="card mt" id="gh-card">${emptyBox('Memuat…')}</div>
+    <div class="card mt" id="kc-card">${emptyBox('Memuat…')}</div>
     <div class="card mt"><h3>${ic('shield-check')} Keamanan</h3><ul class="small"><li>Password disimpan sebagai hash bergaram (bukan teks asli).</li><li>Sesi berakhir otomatis setelah 6 jam tidak aktif.</li><li>Login dikunci 15 menit setelah 5 kali gagal.</li><li>Berkas tersimpan privat di Google Drive pemilik skrip dan hanya dapat dibuka melalui aplikasi oleh pihak berhak.</li><li>Jangan bagikan spreadsheet basis data kepada pihak lain.</li></ul></div></div></div>`;
-  githubKartu($('#gh-card'));
+  githubKartu($('#gh-card')); kecepatanKartu($('#kc-card'));
   $('#sf').onsubmit = e => { e.preventDefault(); call('settingsSimpan', { values: formData(e.target) }).then(() => { toast('Pengaturan tersimpan.', 'ok'); call('init', {}).then(r => { S.init = r; }); }).catch(fail); };
 };
 
@@ -3214,6 +3271,10 @@ const GUIDE = {
       <li><b>Alamat untuk QR, tautan email, dan verifikasi surat</b>: Apps Script (disarankan untuk QR dan surat yang dicetak, karena tidak bergantung pada GitHub) atau GitHub Pages. Kedua alamat menerima tautan yang sama (?alat=…, ?p=sempro, ?verif=…).</li>
       <li>Setiap pembaruan SIMLAB: setelah <i>Kelola deployment → Edit → Versi baru</i> (alamat /exec tetap), unduh ulang index.html dan timpa di GitHub. Admin diberi peringatan bila versinya berbeda.</li>
       <li>Bila GitHub Pages bermasalah, buka alamat Apps Script (tautannya tampil di halaman masuk). Login di alamat lain dilakukan sekali lagi karena sesi tersimpan per alamat.</li></ul>
+    <h3>A3g. Kecepatan aplikasi</h3>
+    <ul><li>Perangkat menyimpan data awal SIMLAB sehingga halaman <b>langsung tampil</b> pada kunjungan berikutnya; data diperbarui otomatis di latar. Bila sesi berakhir atau peran berubah, halaman menyesuaikan sendiri.</li>
+      <li>Server menyimpan data yang sering dibaca (pengaturan, pengguna, alat, unit, lokasi) di cache Apps Script. Setiap perubahan data langsung membuang cache lama, jadi tidak ada data usang.</li>
+      <li><b>Pengaturan → Kecepatan aplikasi</b> (admin): waktu muat halaman, waktu tiap aksi (total vs kerja server), tombol <i>Uji kecepatan</i> yang menjelaskan apakah lambatnya dari server, jaringan, atau server yang sedang "bangun", saklar cache data, dan pemanasan server opsional setiap 5 menit.</li></ul>
     <h3>A4. Layar informasi (monitor di lab / meja pengelola)</h3>
     <p>Menu <b>Pengaturan → Layar Informasi</b> menyediakan alamat halaman layar penuh untuk monitor/TV, tanpa login, diperbarui tiap menit: jam & tanggal, status <b>buka/istirahat/tutup</b>, <b>status alat saat ini</b> (unit kosong, dipakai bersama, penuh hingga pukul berapa, rusak), <b>agenda hari ini</b> (praktikum & jadwal alat), pengumuman (target Semua), alat yang belum dikembalikan, tata tertib, serta QR code untuk mengajukan penggunaan, katalog, dan jadwal alat. Daftar yang panjang berganti halaman otomatis.</p>
     <ul><li><b>Alat yang ditayangkan</b>: pada kartu <i>Alat yang ditayangkan</i> centang alat yang perlu tampil (mis. UTM, oven pengering) dan hilangkan centang alat kecil (mis. pipet tetes). Pilihan ini juga ada di Edit alat → <i>Layar informasi</i>. Alat yang tidak ditayangkan tetap dapat dipakai dan dicatat seperti biasa.</li>
@@ -5587,6 +5648,36 @@ function cekVersiGithub() {
   const d = document.createElement('div'); d.id = 'gh-versi'; d.className = 'gh-versi';
   d.innerHTML = `${ic('triangle-alert')}<span>Halaman di GitHub Pages versi <b>${esc(VERSI_INDEX)}</b>, server versi <b>${esc(a.version)}</b>. Unduh ulang <b>index.html</b> di Pengaturan → GitHub Pages lalu unggah ke repositori.</span><button class="btn xs" type="button">Tutup</button>`;
   document.body.appendChild(d); icons(); d.querySelector('button').onclick = () => d.remove();
+}
+function kecepatanKartu(box) {
+  if (!box) return;
+  call('kecepatanGet', {}).then(k => {
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || null;
+    const b = PERF.boot || {};
+    const ms = v => v === null || v === undefined || isNaN(v) ? '-' : (v >= 1000 ? (v / 1000).toFixed(1) + ' dtk' : Math.round(v) + ' ms');
+    const rows = Object.keys(PERF.aksi).map(a => Object.assign({ a: a }, PERF.aksi[a])).sort((x, y) => y.total / y.n - x.total / x.n).slice(0, 12);
+    box.innerHTML = `<h3>${ic('gauge')} Kecepatan aplikasi</h3>
+      <div class="kc-g"><div><span>Halaman (unduh berkas)</span><b>${ms(nav ? nav.responseEnd - nav.startTime : null)}</b></div><div><span>Siap ditampilkan</span><b>${ms(b.siap)}</b></div>
+        <div><span>Data awal (init)</span><b>${b.dariCache ? 'cache perangkat' : ms(b.init)}</b></div><div><span>Init diperbarui di latar</span><b>${ms(b.initLatar)}</b></div></div>
+      <p class="xs muted">Mode: <b>${MODE_GH ? 'GitHub Pages' : 'Apps Script'}</b>. "Server" = waktu kerja Apps Script; sisanya = jaringan dan antrean Google.</p>
+      ${rows.length ? `<div class="tbl-wrap"><table class="tbl kc-t"><thead><tr><th>Aksi (sesi ini)</th><th>Kali</th><th>Rata-rata</th><th>Server</th><th>Terlama</th></tr></thead><tbody>${rows.map(x => `<tr><td class="mono xs">${esc(x.a)}</td><td>${x.n}</td><td>${ms(x.total / x.n)}</td><td>${x.nS ? ms(x.server / x.nS) : '-'}</td><td>${ms(x.maks)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <div class="row mt" style="gap:6px;flex-wrap:wrap"><button class="btn sm" type="button" id="kc-uji">${ic('activity')} Uji kecepatan (5×)</button></div><div id="kc-h" class="small mt"></div>
+      <form id="kc-f" class="mt"><label class="check"><input type="checkbox" name="cacheData" ${k.cacheData ? 'checked' : ''}> Cache data di server (pengaturan, pengguna, alat, unit, lokasi) — mengurangi pembacaan Google Sheets</label>
+        <label class="check"><input type="checkbox" name="pemanasan" ${k.pemanasan ? 'checked' : ''}> Pemanasan server setiap 5 menit (opsional; hasilnya tidak selalu konsisten di Apps Script)</label>
+        <button class="btn primary sm mt" type="submit">${ic('save')} Simpan</button></form>
+      <p class="xs muted mt">Perangkat menyimpan data awal sehingga halaman langsung tampil pada kunjungan berikutnya, lalu diperbarui otomatis di latar.</p>`;
+    icons();
+    $('#kc-uji', box).onclick = async () => {
+      const h = $('#kc-h', box), hasil = []; h.innerHTML = 'Menguji…';
+      for (let i = 0; i < 5; i++) { const t0 = Date.now(); try { const r = await rpc('ping', { baca: true }, S.token); hasil.push({ total: Date.now() - t0, server: r.ms, baca: r.data ? r.data.baca : 0 }); } catch (e) { hasil.push({ total: Date.now() - t0, gagal: true }); } h.innerHTML = 'Menguji… ' + (i + 1) + '/5'; }
+      const ok = hasil.filter(x => !x.gagal), rata = f => ok.length ? ok.reduce((a, x) => a + f(x), 0) / ok.length : NaN;
+      const total = rata(x => x.total), sv = rata(x => x.server), jar = total - sv;
+      h.innerHTML = `<div class="kc-g"><div><span>Bolak-balik rata-rata</span><b>${ms(total)}</b></div><div><span>Kerja server</span><b>${ms(sv)}</b></div><div><span>Jaringan + antrean Google</span><b>${ms(jar)}</b></div><div><span>Permintaan pertama</span><b>${ms(hasil[0].total)}</b></div></div>
+        <p class="xs muted">${hasil.map((x, i) => (i + 1) + ': ' + (x.gagal ? 'gagal' : ms(x.total))).join(' · ')}</p>
+        <p class="xs">${!ok.length ? 'Server tidak dapat dihubungi.' : hasil[0].total > 2.5 * (total || 1) && hasil[0].total > 2500 ? 'Permintaan pertama jauh lebih lambat: server sedang "bangun" (cold start). Pemanasan dapat membantu.' : jar > 1500 ? 'Sebagian besar waktu habis di jaringan/antrean Google, bukan di SIMLAB. Coba jaringan lain untuk membandingkan.' : sv > 1500 ? 'Kerja server cukup berat; pastikan cache data aktif.' : 'Waktu respons normal untuk Apps Script.'}</p>`;
+    };
+    $('#kc-f', box).onsubmit = e => { e.preventDefault(); const f = e.target; call('kecepatanSimpan', { cacheData: $('[name=cacheData]', f).checked, pemanasan: $('[name=pemanasan]', f).checked }).then(r => { toast(r.pesan || 'Tersimpan.', r.pesan ? 'err' : 'ok'); kecepatanKartu(box); }).catch(fail); };
+  }).catch(e => { box.innerHTML = alertBox('error', e.message); icons(); });
 }
 function githubKartu(box) {
   if (!box) return;
