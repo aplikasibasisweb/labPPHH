@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <title>Lab Panel — PPHH</title>
   <link rel="icon" href="https://drive.google.com/uc?export=download&amp;id=1KD_hrcM-FqwK6XQDVuy9yazCw_xNcjWE&amp;format=png">
-  <script>window.SIMLAB_API = "https://script.google.com/a/unhas.ac.id/macros/s/AKfycbxP0e4-bnroST1Fvi1f9bS9p1FgoHVpimq03kXGP1oMGftzhduaCqcjGUDGJld0CXcfYA/exec"; window.SIMLAB_DIBANGUN = "2026-12-27 17:59";</script>
+  <script>window.SIMLAB_API = "https://script.google.com/a/unhas.ac.id/macros/s/AKfycbxP0e4-bnroST1Fvi1f9bS9p1FgoHVpimq03kXGP1oMGftzhduaCqcjGUDGJld0CXcfYA/exec"; window.SIMLAB_DIBANGUN = "2026-12-28 14:37";</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -652,6 +652,16 @@ tr.sk-saya td{background:#fffbeb}.ts-n{padding:8px 10px;border-bottom:1px solid 
 .agp-f{padding:16px}
 .gh-versi{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;display:flex;gap:10px;align-items:center;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.gh-versi span{flex:1}
 .kc-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kc-g div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.kc-g span{display:block;font-size:11px;color:var(--muted)}.kc-g b{font-size:15px}.kc-t td,.kc-t th{padding:5px 8px;font-size:12px}
+.plp{font-weight:700}.plp1{background:#ecfdf5;color:#047857}.plp2{background:#eff6ff;color:#1d4ed8}.plp3{background:#fef2f2;color:#b91c1c}
+.ly-plp{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}.ly-redup{opacity:.4}
+.bhf-sds{background:#eff6ff}.sds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}.sds-c{text-align:left;cursor:pointer;border:1px solid var(--line)}.sds-c:hover{border-color:#2563eb;box-shadow:0 4px 14px rgba(37,99,235,.12)}
+.sds-pkw{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;max-width:100px}.sds-pk{display:inline-flex}.sds-pk svg{width:100%;height:100%}.sds-dm{display:inline-flex;align-items:center;justify-content:center;transform:rotate(45deg);border:2px solid #dc2626;background:#fff;border-radius:2px;margin:3px}
+.sds-dm>span{transform:rotate(-45deg);display:flex}.sds-dm svg{width:12px;height:12px;color:#111}
+.sds-hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.sds-pkb{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.sds-pkb>div{text-align:center;max-width:96px}
+.sds-dar{background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:10px 12px;margin:10px 0}.sds-nav{display:flex;gap:4px;flex-wrap:wrap;position:sticky;top:0;background:var(--card,#fff);padding:6px 0;z-index:2}
+.sds-nav a{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;font-size:12px;text-decoration:none;color:inherit}.sds-nav a:hover{background:#1e3a5f;color:#fff}
+.sds-isi section h3{background:#1e3a5f;color:#fff;padding:6px 10px;border-radius:8px;font-size:14px;margin:14px 0 6px}.sds-t th{width:32%;text-align:left;vertical-align:top;font-weight:600;background:#f8fafc}.sds-t td,.sds-t th{font-size:13px;padding:6px 8px;vertical-align:top}
+.sds-sg{font-size:15px}.sds-sg.err{color:#b91c1c}.sds-sg.warn{color:#b45309}.sds-cb{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 10px;max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;margin:6px 0}
 </style>
 
 </head>
@@ -705,7 +715,7 @@ const STAFF = ['ADMIN', 'PENGELOLA'];
 const isStaff = () => !!S.user && (STAFF.includes(S.user.role) || !!S.user.kepalaLab || !!S.user.laboran);
 const peranLab = () => !!S.user && (!!S.user.kepalaLab || !!S.user.laboran);
 const isAdmin = () => !!S.user && S.user.role === 'ADMIN';
-const VERSI_INDEX = '3.33.0';
+const VERSI_INDEX = '3.34.0';
 const ROLE_LABEL = { ADMIN: 'Admin', PENGELOLA: 'Pengelola Lab', DOSEN: 'Dosen', MAHASISWA: 'Mahasiswa', TAMU: 'Tamu' };
 
 const store = {
@@ -1119,6 +1129,7 @@ function navConfig() {
   const kp = (S.user && S.user.kp) || { kelola: 0, ikut: 0 };
   if (st) lab.push({ id: 'qr', label: 'QR Code Alat', icon: 'qr-code' }, { id: 'pemeliharaan', label: 'Pemeliharaan & Kalibrasi', icon: 'wrench' }, { id: 'bahan', label: 'Stok Bahan', icon: 'flask-conical' }, { id: 'pengajuanbahan', label: 'Pengajuan Bahan', icon: 'clipboard-list' });
   lab.push({ id: 'sop', label: 'Manual & SOP', icon: 'book-marked' });
+  lab.push({ id: 'sds', label: 'Referensi SDS/MSDS', icon: 'shield-alert' });
   lab.push({ id: 'agendalab', label: st || S.user.role === 'DOSEN' ? 'Agenda Laboratorium' : 'Seminar & Ujian Saya', icon: 'calendar-range', badge: st ? 'agendaAjuan' : '' });
   sec.push({ sec: 'LABORATORIUM', items: lab });
   const ak = [];
@@ -1481,6 +1492,11 @@ function pubKatalog(app) {
   }).catch(fail);
 }
 
+const KAT_PLP = {
+  '1': { nama: 'Kategori 1', ringkas: 'Sederhana', uraian: 'Pengoperasian dan perawatan mudah, risiko rendah, akurasi rendah, sistem kerja sederhana; tanpa pelatihan khusus (mis. alat gelas, timbangan teknis, desikator, jangka sorong).' },
+  '2': { nama: 'Kategori 2', ringkas: 'Menengah', uraian: 'Pengoperasian dan perawatan sedang, risiko sedang, akurasi sedang, sistem kerja tidak terlalu rumit; perlu pelatihan (mis. oven, tanur, pH meter, neraca analitik, sentrifus).' },
+  '3': { nama: 'Kategori 3', ringkas: 'Canggih', uraian: 'Pengoperasian dan perawatan sulit, risiko tinggi, akurasi tinggi, sistem kerja rumit; perlu pelatihan khusus/sertifikasi (mis. UTM, spektrofotometer, GC, AAS).' }
+};
 function alatCardHtml(a) {
   const th = (S.thumbs || {})[a.id];
   const img = th ? `<img src="${esc(th)}" alt="">` : (a.fotoUrl ? `<img src="${esc(a.fotoUrl)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ic('microscope'));
@@ -1489,7 +1505,7 @@ function alatCardHtml(a) {
     <div class="row between"><span class="badge">${esc(a.kode)}</span>${badge(a.kondisi)}</div>
     <div class="b">${esc(a.nama)}</div><div class="small muted">${esc(a.kategori || '')}${a.lokasi ? ' · ' + esc(String(a.lokasi).split(' › ').slice(-1)[0]) : ''}</div>
     ${a.kepemilikan === 'DOSEN' ? `<div class="xs"><span class="badge violet">${ic('lock')} ${esc(a.kepemilikanLabel || 'Milik dosen')}</span> <span class="muted">${esc(a.pemilik || '')}</span></div>` : a.kepemilikanLabel && a.statusMilik && a.statusMilik !== 'LAB' ? `<div class="xs"><span class="badge">${esc(a.kepemilikanLabel)}</span></div>` : ''}
-    <div class="row small">${unitTxt}${a.parameterLabel ? `<span class="badge cyan">${ic('thermometer')} ${esc(a.parameterLabel)} (${esc(a.parameterSatuan)})</span>` : ''}${a.status === 'NONAKTIF' ? badge('NONAKTIF') : ''}</div></div>`;
+    <div class="row small">${a.kategoriPlp ? `<span class="badge plp plp${esc(a.kategoriPlp)}" title="${esc(KAT_PLP[a.kategoriPlp].uraian)}">Kat. ${esc(a.kategoriPlp)}</span>` : ''}${unitTxt}${a.parameterLabel ? `<span class="badge cyan">${ic('thermometer')} ${esc(a.parameterLabel)} (${esc(a.parameterSatuan)})</span>` : ''}${a.status === 'NONAKTIF' ? badge('NONAKTIF') : ''}</div></div>`;
 }
 
 function sopStruktur(t) {
@@ -2066,7 +2082,7 @@ function pjProgress(st) {
   return `<div class="flow">${PJ_STEPS.map((s, i) => `<div class="st" style="${i < idx ? 'background:var(--ok-50);border-color:#bfe8cd' : (i === idx ? 'background:var(--primary-50);border-color:var(--primary-100)' : '')}"><span class="n" style="${i < idx ? 'background:var(--ok)' : ''}">${i < idx ? '✓' : i + 1}</span>${s[1]}</div>`).join('')}</div>`;
 }
 function itemsHtml(items) {
-  return (items || []).map(i => `<span class="chip" ${i.tambahan ? `title="Ditambahkan ${esc(i.olehPengelola || 'pengelola')}${i.tglTambah ? ' · ' + esc(tgl(i.tglTambah)) : ''}"` : ''}>${ic(i.type === 'layanan' ? 'file-text' : 'wrench')} ${esc(i.nama)}${i.jumlah ? ' · ' + esc(i.jumlah) : ''}${i.tambahan ? ' <span class="badge info" style="font-size:10px">+ pengelola</span>' : ''}</span>`).join('');
+  return (items || []).map(i => `<span class="chip" ${i.tambahan ? `title="Ditambahkan ${esc(i.olehPengelola || 'pengelola')}${i.tglTambah ? ' · ' + esc(tgl(i.tglTambah)) : ''}"` : ''}>${ic(i.type === 'layanan' ? 'file-text' : 'wrench')} ${esc(i.nama)}${i.jumlah ? ' · ' + esc(i.jumlah) : ''}${i.tambahan ? ' <span class="badge info" style="font-size:10px">+ pengelola</span>' : ''}${i.hilang ? ' <span class="badge warn" style="font-size:10px" title="Alat/layanan ini sudah dihapus dari daftar">sudah dihapus</span>' : ''}</span>`).join('');
 }
 
 VIEWS.pengajuan = async (v, args) => {
@@ -2131,7 +2147,7 @@ function itemPicker(box, layanan, alat, initial) {
         return `<div class="slot"><div class="grow"><div class="b small">${esc(x.nama)}</div><div class="xs muted">${tab === 'layanan' ? 'Alat: ' : ''}${esc(sub || '-')}</div></div><button type="button" class="btn sm ${sel ? '' : 'primary'}" data-add="${esc(x.id)}" ${sel ? 'disabled' : ''}>${sel ? 'Dipilih' : 'Tambah'}</button></div>`;
       }).join('') || emptyBox('Tidak ditemukan.')}</div>
       <h4 class="mt">Item dipilih (${items.length})</h4>
-      ${items.map((i, k) => `<div class="row mb" style="gap:8px"><span class="badge ${i.type === 'layanan' ? 'info' : 'cyan'}">${i.type === 'layanan' ? 'Layanan' : 'Alat'}</span><span class="grow small b">${esc(i.nama)}</span>
+      ${items.map((i, k) => `<div class="row mb" style="gap:8px"><span class="badge ${i.type === 'layanan' ? 'info' : 'cyan'}">${i.type === 'layanan' ? 'Layanan' : 'Alat'}</span><span class="grow small b">${esc(i.nama)}${(i.type === 'layanan' ? layanan : alat).some(x => x.id === i.id) ? '' : ' <span class="badge warn" title="Item ini sudah dihapus dari daftar alat/layanan. Boleh dibiarkan (tetap tercatat) atau dihapus dari pengajuan.">sudah tidak ada di daftar</span>'}</span>
         <input style="width:120px" data-j="${k}" placeholder="Jumlah" value="${esc(i.jumlah || '')}"><input style="width:170px" data-k="${k}" placeholder="Keterangan" value="${esc(i.ket || '')}"><button type="button" class="btn sm ghost danger" data-rm="${k}">${ic('x')}</button></div>`).join('') || '<p class="small muted">Belum ada item.</p>'}`;
     icons();
     $$('[data-tb]', box).forEach(b => b.onclick = () => { tab = b.dataset.tb; $('#ip-q', box).value = ''; draw(); });
@@ -2142,7 +2158,7 @@ function itemPicker(box, layanan, alat, initial) {
     $$('[data-k]', box).forEach(el => el.oninput = () => items[+el.dataset.k].ket = el.value);
   };
   draw();
-  return { get: () => items.map(i => ({ type: i.type, id: i.id, jumlah: i.jumlah, ket: i.ket })) };
+  return { get: () => items.map(i => ({ type: i.type, id: i.id, nama: i.nama, jumlah: i.jumlah, ket: i.ket })) };
 }
 
 async function pengajuanForm(prev, manual) {
@@ -2299,22 +2315,23 @@ VIEWS.alat = async v => {
   v.innerHTML = `<div class="page-h"><div><h1>Alat & Instrumen</h1><p>${list.length} jenis alat · klik kartu untuk melihat spesifikasi, SOP, dan riwayat penggunaan.</p></div>
     <div class="row"><div class="search">${ic('search')}<input id="al-q" placeholder="Cari alat…"></div><select id="al-k" style="width:auto">${opt(kat, '', 'Semua kategori')}</select>
     <select id="al-c" style="width:auto">${opt(['Baik', 'Rusak Ringan', 'Rusak Berat', 'Dalam Perbaikan', 'Kalibrasi'], '', 'Semua kondisi')}</select>
+    <select id="al-p" style="width:auto" title="Kategori peralatan laboratorium (PLP)">${opt([{ v: '1', l: 'Kategori 1' }, { v: '2', l: 'Kategori 2' }, { v: '3', l: 'Kategori 3' }, { v: '0', l: 'Belum dikategorikan' }], '', 'Semua kategori PLP')}</select>
     ${lok.length ? `<select id="al-l" style="width:auto;max-width:240px">${opsiLokasi(lok, S.alLok || '', 'Semua lokasi')}</select>` : ''}
     ${isStaff() ? `<button class="btn" id="al-lok">${ic('map-pin')} Lokasi</button><button class="btn primary" id="al-add">${ic('plus')} Tambah alat</button>` : S.user ? `<button class="btn" id="al-kode">${ic('key-round')} Tambah alat dengan kode</button>` : ''}</div></div>
     ${list.some(a => a.kepemilikan === 'DOSEN') ? `<p class="xs muted mb">${ic('lock')} Alat bertanda <b>milik dosen</b> hanya tampil bagi pengelola, dosen pemilik, dan pengguna yang telah disetujui.</p>` : ''}<div id="al-grid"></div>`;
   const grupLokasi = a => { const x = lm[a.lokasiId]; return x ? x.path.slice(0, 2).join(' › ') : (a.lokasi || 'Lokasi belum diatur'); };
   const urutGrup = g => { const x = lok.find(y => y.path.slice(0, 2).join(' › ') === g); return x ? '0' + String(lok.indexOf(x)).padStart(4, '0') : '1' + g; };
   const draw = () => {
-    const q = $('#al-q').value.toLowerCase(), k = $('#al-k').value, c = $('#al-c').value, l = $('#al-l') ? $('#al-l').value : '';
+    const q = $('#al-q').value.toLowerCase(), k = $('#al-k').value, c = $('#al-c').value, l = $('#al-l') ? $('#al-l').value : '', pl = $('#al-p') ? $('#al-p').value : '';
     S.alLok = l;
-    const f = list.filter(a => (a.nama + a.kode + a.merek + (a.lokasi || '')).toLowerCase().includes(q) && (!k || a.kategori === k) && (!c || a.kondisi === c) && (!l || (lm[a.lokasiId] && lm[a.lokasiId].ids.includes(l))));
+    const f = list.filter(a => (a.nama + a.kode + a.merek + (a.lokasi || '')).toLowerCase().includes(q) && (!k || a.kategori === k) && (!c || a.kondisi === c) && (!pl || (a.kategoriPlp || '0') === pl) && (!l || (lm[a.lokasiId] && lm[a.lokasiId].ids.includes(l))));
     const grup = {}; f.forEach(a => (grup[grupLokasi(a)] = grup[grupLokasi(a)] || []).push(a));
     const kunci = Object.keys(grup).sort((x, y) => urutGrup(x) < urutGrup(y) ? -1 : 1);
     $('#al-grid').innerHTML = (kunci.length > 1 || (kunci.length === 1 && lok.length) ? kunci.map(g => `<h3 class="lok-h">${ic('map-pin')} ${esc(g)} <span class="small muted">· ${grup[g].length} alat</span></h3><div class="grid g4 mb">${grup[g].map(alatCardHtml).join('')}</div>`).join('') : `<div class="grid g4">${f.map(alatCardHtml).join('')}</div>`) || emptyBox('Belum ada alat. ' + (isStaff() ? 'Tambahkan alat atau muat data contoh di menu Alur & Contoh.' : ''));
     $$('#al-grid [data-alat]').forEach(el => el.onclick = () => showAlatDetail(el.dataset.alat));
     icons();
   };
-  ['#al-q', '#al-k', '#al-c', '#al-l'].forEach(s => $(s) && $(s).addEventListener('input', draw));
+  ['#al-q', '#al-k', '#al-c', '#al-l', '#al-p'].forEach(s => $(s) && $(s).addEventListener('input', draw));
   if ($('#al-l')) $('#al-l').addEventListener('change', draw);
   if ($('#al-add')) $('#al-add').onclick = () => alatForm();
   if ($('#al-lok')) $('#al-lok').onclick = () => lokasiManager(() => go('alat'));
@@ -2343,6 +2360,7 @@ async function alatForm(a) {
       ${fld('SOP penggunaan (satu langkah per baris)', ta('sop', a.sop, { attr: 'style="min-height:140px" placeholder="# Persiapan&#10;Periksa kebersihan ruang alat&#10;# Pengoperasian&#10;Nyalakan alat&#10;- tunggu indikator siap&#10;! Jangan membuka pintu saat beroperasi"' }), { hint: SOP_SINTAKS + ' SOP umum semua unit. Foto, SOP PDF, dan data tiap unit (merek, model, foto, SOP khusus) diatur dari detail alat setelah disimpan.' })}
       <div class="card mb" id="af-sop" style="background:#f8fafc"><span class="xs muted">Memuat dokumen SOP…</span></div>
       ${fld('Pengembalian alat', `<select name="wajibKembali">${opt([{ v: 'TIDAK', l: 'Tidak perlu dikembalikan (mis. oven, UTM — alat tetap di tempat)' }, { v: 'YA', l: 'Wajib dikembalikan ke pengelola setelah dipakai' }], a.wajibKembali || 'TIDAK')}</select>`, { hint: 'Untuk alat yang dibawa/dipinjam (kaliper, cawan petri, dll.). Selama belum diterima pengelola, pengguna (atau kelompoknya) tidak dapat mengajukan surat bebas lab.' })}
+      ${fld('Kategori peralatan laboratorium (Standar PLP)', `<select name="kategoriPlp" id="af-plp">${opt([{ v: '', l: '— belum dikategorikan —' }].concat(['1', '2', '3'].map(k => ({ v: k, l: KAT_PLP[k].nama + ' — ' + KAT_PLP[k].ringkas }))), a.kategoriPlp || '')}</select><div class="xs muted mt" id="af-plpk">${a.kategoriPlp ? esc(KAT_PLP[a.kategoriPlp].uraian) : 'Kategori 1: sederhana · Kategori 2: perlu pelatihan · Kategori 3: canggih, perlu pelatihan khusus.'}</div>`)}
       ${fld('Layar informasi', `<select name="tampilLayar">${opt([{ v: 'YA', l: 'Tampilkan di layar informasi (mis. UTM, oven)' }, { v: 'TIDAK', l: 'Tidak ditayangkan (mis. pipet tetes, alat gelas kecil)' }], a.tampilLayar === 'TIDAK' ? 'TIDAK' : 'YA')}</select>`)}
       <div class="grid g2">${fld('Setelah check-out', `<select name="pakaiBerlanjut" id="af-bl">${opt([{ v: 'TIDAK', l: 'Pemakaian berakhir saat check-out (timbangan, UTM, mikroskop)' }, { v: 'YA', l: 'Tetap berjalan sampai sampel dikeluarkan (oven, inkubator, desikator)' }], a.pakaiBerlanjut || 'TIDAK')}</select>`, { hint: 'Alat proses panjang tetap tercatat dipakai setelah pengguna check-out. Pengguna menandai selesai lewat QR alat ("Sampel sudah dikeluarkan"); bila lupa, pemakaian berakhir sendiri pada perkiraan selesai.' })}
         <div id="af-blj">${fld('Perkiraan lama proses bawaan (jam)', inp('lamaBerlanjutJam', a.lamaBerlanjutJam || 24, { type: 'number', attr: 'min="1" max="168"' }), { hint: 'Diusulkan saat pengguna mencatat pemakaian, mis. 48 jam untuk pengeringan sampel kadar air.' })}</div></div>
@@ -2359,6 +2377,7 @@ async function alatForm(a) {
   });
   lokasiFldBind(m.el);
   kodeOtomatis(m.el, 'alat', !a.id); alatSopBlok(m.el, a);
+  if ($('#af-plp', m.el)) $('#af-plp', m.el).onchange = e => { $('#af-plpk', m.el).textContent = e.target.value ? KAT_PLP[e.target.value].uraian : 'Kategori 1: sederhana · Kategori 2: perlu pelatihan · Kategori 3: canggih, perlu pelatihan khusus.'; };
   const blT = () => { const e = $('#af-blj', m.el); if (e) e.style.display = $('#af-bl', m.el).value === 'YA' ? '' : 'none'; }; if ($('#af-bl', m.el)) { $('#af-bl', m.el).addEventListener('change', blT); $('#af-bl', m.el).addEventListener('input', blT); blT(); }
   const kpJenis = () => ((S.init.kepemilikanOpsi || []).find(o => o.id === $('#af-kp', m.el).value) || {}).jenis;
   $('#af-kp', m.el).onchange = () => $$('.af-dsn', m.el).forEach(x => x.classList.toggle('hidden', kpJenis() !== 'DOSEN'));
@@ -3275,6 +3294,12 @@ const GUIDE = {
     <ul><li>Perangkat menyimpan data awal SIMLAB sehingga halaman <b>langsung tampil</b> pada kunjungan berikutnya; data diperbarui otomatis di latar. Bila sesi berakhir atau peran berubah, halaman menyesuaikan sendiri.</li>
       <li>Server menyimpan data yang sering dibaca (pengaturan, pengguna, alat, unit, lokasi) di cache Apps Script. Setiap perubahan data langsung membuang cache lama, jadi tidak ada data usang.</li>
       <li><b>Pengaturan → Kecepatan aplikasi</b> (admin): waktu muat halaman, waktu tiap aksi (total vs kerja server), tombol <i>Uji kecepatan</i> yang menjelaskan apakah lambatnya dari server, jaringan, atau server yang sedang "bangun", saklar cache data, dan pemanasan server opsional setiap 5 menit.</li></ul>
+    <h3>A3h. Kategori peralatan (PLP), kategori bahan, dan referensi SDS/MSDS</h3>
+    <ul><li><b>Kategori peralatan laboratorium</b> (Permenpan-RB No. 3/2010): pada form alat pilih <b>Kategori 1</b> (sederhana, risiko rendah), <b>Kategori 2</b> (perlu pelatihan, risiko sedang), atau <b>Kategori 3</b> (canggih, risiko tinggi, perlu pelatihan khusus). Daftar alat dapat disaring per kategori.</li>
+      <li><b>Layar informasi</b>: di pengaturan layar, bagian <i>Alat yang ditayangkan</i>, centang kategori yang ingin ditayangkan (mis. hanya Kategori 2 dan 3). Penyaring ini bekerja bersama pilihan per alat: alat tampil bila dicentang <b>dan</b> kategorinya dipilih.</li>
+      <li><b>Kategori bahan berdasarkan penanganan</b>: pada Stok Bahan pilih <b>Bahan umum</b> (tanpa perlakuan khusus) atau <b>Bahan khusus</b> (perlu perlakuan khusus dalam penyimpanan, penggunaan, dan pembuangan, mis. B3).</li>
+      <li><b>Referensi SDS/MSDS</b>: menu <i>Referensi SDS/MSDS</i> berisi pustaka lembar data keselamatan 16 bagian (GHS) untuk bahan kimia laboratorium umum — piktogram GHS, kata sinyal, pernyataan H dan P, diamond NFPA, P3K, pemadaman, tumpahan, penyimpanan, APD dan NAB, sifat fisika-kimia, toksikologi, pembuangan, dan nomor UN. Pada form bahan, ketik nama atau nomor CAS di <i>Referensi SDS/MSDS</i>; status B3, kategori bahaya, dan kategori penanganan terisi otomatis. Tombol <b>SDS</b> pada daftar stok membuka rinciannya.</li>
+      <li>Pengelola dapat <b>menyesuaikan</b> SDS bawaan (mis. mengikuti SDS pemasok), <b>menambah SDS baru</b> untuk bahan yang belum ada, menyembunyikan yang tidak dipakai, mencetak SDS (PDF), dan mencetak <b>label botol</b> GHS. SDS dari pemasok tetap dapat diunggah sebagai berkas PDF pada data bahan dan menjadi acuan utama bila berbeda.</li></ul>
     <h3>A4. Layar informasi (monitor di lab / meja pengelola)</h3>
     <p>Menu <b>Pengaturan → Layar Informasi</b> menyediakan alamat halaman layar penuh untuk monitor/TV, tanpa login, diperbarui tiap menit: jam & tanggal, status <b>buka/istirahat/tutup</b>, <b>status alat saat ini</b> (unit kosong, dipakai bersama, penuh hingga pukul berapa, rusak), <b>agenda hari ini</b> (praktikum & jadwal alat), pengumuman (target Semua), alat yang belum dikembalikan, tata tertib, serta QR code untuk mengajukan penggunaan, katalog, dan jadwal alat. Daftar yang panjang berganti halaman otomatis.</p>
     <ul><li><b>Alat yang ditayangkan</b>: pada kartu <i>Alat yang ditayangkan</i> centang alat yang perlu tampil (mis. UTM, oven pengering) dan hilangkan centang alat kecil (mis. pipet tetes). Pilihan ini juga ada di Edit alat → <i>Layar informasi</i>. Alat yang tidak ditayangkan tetap dapat dipakai dan dicatat seperti biasa.</li>
@@ -5177,14 +5202,20 @@ VIEWS.layar = async v => {
       <div class="card mb"><div class="row between"><h3 style="margin:0">${ic('wrench')} Alat yang ditayangkan</h3><span class="small b" id="ly-aln"></span></div>
         <p class="xs muted">Pilih alat yang perlu tampil di layar (mis. UTM, oven pengering). Alat kecil seperti pipet tetes cukup tidak dicentang. Alat yang tidak ditayangkan tetap dapat dipakai dan dicatat seperti biasa.</p>
         <div class="row mb" style="gap:6px;flex-wrap:wrap"><div class="search grow">${ic('search')}<input id="ly-alq" placeholder="Cari alat…"></div><button type="button" class="btn sm" id="ly-ala">Centang semua</button><button type="button" class="btn sm" id="ly-alk">Kosongkan</button></div>
-        <div class="ly-alc" id="ly-alc">${(() => { const g = {}; (d.alat || []).forEach(a => { (g[a.kategori] = g[a.kategori] || []).push(a); }); return Object.keys(g).sort().map(k => `<div class="ly-alk"><span>${esc(k)}</span><button type="button" class="btn xs ghost" data-alg="${esc(k)}">semua</button></div>${g[k].map(a => `<label data-alt="${esc((a.kode + ' ' + a.nama).toLowerCase())}"><input type="checkbox" class="ly-al" data-kat="${esc(k)}" value="${esc(a.id)}" ${alatTampil[a.id] ? 'checked' : ''}> <span><b>${esc(a.nama)}</b> <span class="xs muted">${esc(a.kode)}</span></span></label>`).join('')}`).join('') || '<span class="small muted">Belum ada alat.</span>'; })()}</div></div></div>`;
+        <div class="ly-plp"><div class="b small">Tayangkan hanya kategori peralatan (PLP)</div><div class="row" style="gap:10px;flex-wrap:wrap">${[['1', 'Kategori 1'], ['2', 'Kategori 2'], ['3', 'Kategori 3'], ['0', 'Belum dikategorikan']].map(x => `<label class="check"><input type="checkbox" class="ly-pk" value="${x[0]}" ${!(L.kategoriPlp || []).length || L.kategoriPlp.indexOf(x[0]) >= 0 ? 'checked' : ''}> ${x[1]}</label>`).join('')}</div>
+          <p class="xs muted" style="margin:2px 0 8px">Penyaring tambahan: alat tampil bila dicentang di daftar bawah <b>dan</b> kategorinya dipilih di sini. Centang semua = tanpa penyaringan.</p></div>
+        <div class="ly-alc" id="ly-alc">${(() => { const g = {}; (d.alat || []).forEach(a => { (g[a.kategori] = g[a.kategori] || []).push(a); }); return Object.keys(g).sort().map(k => `<div class="ly-alk"><span>${esc(k)}</span><button type="button" class="btn xs ghost" data-alg="${esc(k)}">semua</button></div>${g[k].map(a => `<label data-alt="${esc((a.kode + ' ' + a.nama).toLowerCase())}"><input type="checkbox" class="ly-al" data-kat="${esc(k)}" data-plp="${esc(a.kategoriPlp || '0')}" value="${esc(a.id)}" ${alatTampil[a.id] ? 'checked' : ''}> <span><b>${esc(a.nama)}</b> <span class="xs muted">${esc(a.kode)}${a.kategoriPlp ? ' · Kat. ' + esc(a.kategoriPlp) : ''}</span></span></label>`).join('')}`).join('') || '<span class="small muted">Belum ada alat.</span>'; })()}</div></div></div>`;
     icons();
     $('#ly-ruang').onchange = () => { const u = urlLab($('#ly-ruang').value); $('#ly-u1').value = u; $('#ly-u1-o').href = u; };
     $$('[data-salin]', v).forEach(b => b.onclick = () => { const el = $('#' + b.dataset.salin); el.select(); let okc = false; try { okc = document.execCommand('copy'); } catch (e) { } (navigator.clipboard && !okc ? navigator.clipboard.writeText(el.value) : Promise.resolve()).then(() => toast('Alamat disalin.', 'ok')).catch(() => toast('Salin manual: alamat sudah dipilih.')); });
     $('#ly-kunci').onclick = () => confirmBox('Ganti kunci layar meja? Monitor meja yang memakai alamat lama akan beralih menjadi layar ruang lab (tanpa data meja) sampai alamatnya diganti dengan yang baru.', 'Ganti kunci', true)
       .then(y => { if (!y) return; call('layarKunciBaru', {}).then(r => { kunci = r.kunci; baca(); render(); toast('Kunci baru dibuat. Perbarui alamat di monitor meja.', 'ok'); }).catch(fail); });
     $$('.ly-wo input', v).forEach(r => r.onchange = () => $$('.ly-wo', v).forEach(l => l.classList.toggle('on', $('input', l).checked)));
-    const alN = () => { $('#ly-aln').textContent = $$('.ly-al:checked', v).length + ' dari ' + $$('.ly-al', v).length + ' alat ditayangkan'; };
+    const alN = () => { const pk = $$('.ly-pk', v).filter(x => x.checked).map(x => x.value), semua = pk.length === 4 || !pk.length;
+      $$('.ly-al', v).forEach(c => { const l = c.closest('label'); if (l) l.classList.toggle('ly-redup', !semua && pk.indexOf(c.dataset.plp) < 0); });
+      const n = $$('.ly-al:checked', v).filter(c => semua || pk.indexOf(c.dataset.plp) >= 0).length;
+      $('#ly-aln').textContent = n + ' dari ' + $$('.ly-al', v).length + ' alat ditayangkan'; };
+    $$('.ly-pk', v).forEach(c => c.onchange = () => { if (!$$('.ly-pk', v).some(x => x.checked)) { c.checked = true; return toast('Pilih minimal satu kategori.', 'err'); } alN(); });
     $$('.ly-al', v).forEach(c => c.onchange = () => { if (c.checked) alatTampil[c.value] = 1; else delete alatTampil[c.value]; alN(); }); alN();
     $('#ly-alq').oninput = e => { const q = e.target.value.toLowerCase().trim(); $$('[data-alt]', v).forEach(l => { l.style.display = !q || l.dataset.alt.indexOf(q) >= 0 ? '' : 'none'; }); };
     const setAl = (sel, on) => { $$(sel, v).forEach(c => { if (c.closest('label').style.display === 'none') return; c.checked = on; if (on) alatTampil[c.value] = 1; else delete alatTampil[c.value]; }); alN(); };
@@ -5197,7 +5228,8 @@ VIEWS.layar = async v => {
   const baca = () => {
     const fd = formData($('#ly-f'));
     L = { hari: [0, 1, 2, 3, 4, 5, 6].filter(h => fd['h_' + h]), buka: fd.buka, tutup: fd.tutup, istirahat: fd.istirahat, jamTeks: fd.jamTeks, kontak: fd.kontak, pesan: fd.pesan, tataTertib: fd.tataTertib,
-      panel: {}, izinMeja: !!fd.izinMeja, detik: fd.detik, tema: fd.tema, perbarui: fd.perbarui, warna: fd.warna || L.warna || 'samudra' };
+      panel: {}, izinMeja: !!fd.izinMeja, detik: fd.detik, tema: fd.tema, perbarui: fd.perbarui, warna: fd.warna || L.warna || 'samudra',
+      kategoriPlp: (() => { const c = $$('.ly-pk').filter(x => x.checked).map(x => x.value); return c.length === 4 ? [] : c; })() };
     PN.forEach(x => L.panel[x[0]] = !!fd['p_' + x[0]]);
   };
   render();
@@ -5700,6 +5732,137 @@ function githubKartu(box) {
     $('#gh-f', box).onsubmit = e => { e.preventDefault(); call('githubSimpan', formData(e.target)).then(() => call('init', {})).then(r => { S.init = r; if (r.app && r.app.url) APP_URL = r.app.url; toast('Tersimpan.', 'ok'); go('pengaturan', {}, { dariRiwayat: true }); }).catch(fail); };
     $('#gh-dl', box).onclick = () => call('githubIndex', {}).then(f => { downloadFile(f); toast('index.html diunduh. Unggah ke repositori GitHub Pages Anda.', 'ok'); }).catch(fail);
   }).catch(e => { box.innerHTML = alertBox('error', e.message); icons(); });
+}
+let SDS_CACHE = null;
+function sdsDaftar(paksa) { if (SDS_CACHE && !paksa) return Promise.resolve(SDS_CACHE); return call('sdsList', {}).then(d => { SDS_CACHE = d; return d; }); }
+function sdsPiktoHtml(x, px) { const sv = (SDS_CACHE && SDS_CACHE.svgPikto) || {}; return (x.pikto || []).map(k => `<span class="sds-pk" title="${esc(k + ' ' + ((SDS_CACHE && SDS_CACHE.pikto[k]) || ''))}" style="width:${px || 26}px;height:${px || 26}px">${sv[k] || sdsPiktoMini(k, px)}</span>`).join(''); }
+function sdsPiktoMini(k, px) {
+  const ikon = { GHS01: 'bomb', GHS02: 'flame', GHS03: 'flame-kindling', GHS04: 'cylinder', GHS05: 'droplets', GHS06: 'skull', GHS07: 'triangle-alert', GHS08: 'heart-pulse', GHS09: 'fish-off' }[k] || 'alert-triangle';
+  return `<span class="sds-dm" style="width:${px || 26}px;height:${px || 26}px"><span>${ic(ikon)}</span></span>`;
+}
+function sdsLabelSinyal(x) { return x.sinyal ? `<span class="badge ${x.sinyal === 'Bahaya' ? 'err' : 'warn'}">${esc(x.sinyal)}</span>` : '<span class="badge ok">Tidak diklasifikasikan</span>'; }
+VIEWS.sds = async v => {
+  const d = await sdsDaftar(true);
+  let q = '', fg = '', fp = '';
+  v.innerHTML = `<div class="page-h"><div><h1>Referensi SDS/MSDS</h1><p>Lembar Data Keselamatan Bahan (format 16 bagian GHS) untuk bahan kimia laboratorium. Pilih SDS yang sesuai pada data <b>Stok Bahan</b> agar status B3, kategori bahaya, dan kategori penanganan (Standar PLP) terisi otomatis.</p></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">${d.staf ? `<button class="btn" id="sds-sb">${ic('eye-off')} Tersembunyi</button><button class="btn primary" id="sds-add">${ic('plus')} SDS baru</button>` : ''}</div></div>
+    <div class="card mb"><div class="row" style="gap:8px;flex-wrap:wrap"><div class="search grow">${ic('search')}<input id="sds-q" placeholder="Cari nama, sinonim, nama Inggris, atau nomor CAS…"></div>
+      <select id="sds-g" style="width:auto">${opt(d.grup.map(g => ({ v: g.k, l: g.nama })), '', 'Semua kelompok bahaya')}</select>
+      <select id="sds-p" style="width:auto">${opt([{ v: 'UMUM', l: 'Bahan umum' }, { v: 'KHUSUS', l: 'Bahan khusus' }], '', 'Umum & khusus')}</select></div>
+      <div class="xs muted mt">${d.rows.length} SDS · ${d.rows.filter(x => x.bahan.length).length} dipakai pada stok bahan lab ini. <b>Bahan umum</b>: ${esc(d.penanganan.UMUM.uraian)} <b>Bahan khusus</b>: ${esc(d.penanganan.KHUSUS.uraian)}</div></div>
+    <div id="sds-l"></div>`;
+  icons();
+  const gambar = () => {
+    const kk = q.toLowerCase();
+    const L = d.rows.filter(x => (!kk || (x.nama + ' ' + x.sin + ' ' + x.en + ' ' + x.cas + ' ' + x.kode).toLowerCase().indexOf(kk) >= 0) && (!fg || x.grup === fg) && (!fp || x.penanganan === fp));
+    $('#sds-l').innerHTML = L.length ? `<div class="sds-grid">${L.map(x => `<button type="button" class="card sds-c" data-sds="${esc(x.kode)}">
+      <div class="row between" style="align-items:flex-start"><div><div class="b">${esc(x.nama)}</div><div class="xs muted">${esc(x.en)}${x.cas ? ' · CAS ' + esc(x.cas) : ''}</div></div><div class="sds-pkw">${sdsPiktoHtml(x, 24)}</div></div>
+      <div class="row mt" style="gap:4px;flex-wrap:wrap">${sdsLabelSinyal(x)}<span class="badge ${x.penanganan === 'KHUSUS' ? 'warn' : ''}">${x.penanganan === 'KHUSUS' ? 'Bahan khusus' : 'Bahan umum'}</span>${x.grup === 'AMAN' ? '' : `<span class="badge">${esc(x.grupNama)}</span>`}${x.bawaan ? '' : `<span class="badge info">${x.ubahan ? 'disesuaikan lab' : 'buatan lab'}</span>`}</div>
+      ${x.bahan.length ? `<div class="xs mt">${ic('flask-conical')} Stok: ${x.bahan.map(b => esc(b.nama) + ' (' + fmtJ(b.stok) + ' ' + esc(b.satuan) + ')').join(', ')}</div>` : ''}</button>`).join('')}</div>` : emptyBox('Tidak ada SDS yang cocok.' + (d.staf ? ' Tambahkan dengan tombol "SDS baru".' : ''));
+    icons();
+    $$('[data-sds]', v).forEach(b => b.onclick = () => sdsDetail(b.dataset.sds, () => go('sds', {}, { dariRiwayat: true })));
+  };
+  $('#sds-q').oninput = e => { q = e.target.value; gambar(); };
+  $('#sds-g').onchange = e => { fg = e.target.value; gambar(); };
+  $('#sds-p').onchange = e => { fp = e.target.value; gambar(); };
+  if ($('#sds-add')) $('#sds-add').onclick = () => sdsEditor(null, d, () => go('sds', {}, { dariRiwayat: true }));
+  if ($('#sds-sb')) $('#sds-sb').onclick = () => call('sdsTersembunyi', {}).then(L => {
+    const m = modal({ title: 'SDS bawaan yang disembunyikan', size: 'sm', body: L.length ? L.map(x => `<div class="row between mb"><span>${esc(x.nama)}</span><button class="btn sm" data-tp="${esc(x.kode)}">Tampilkan lagi</button></div>`).join('') : emptyBox('Tidak ada.'), footer: '<button class="btn" data-x>Tutup</button>' });
+    $$('[data-tp]', m.el).forEach(b => b.onclick = () => call('sdsTampilkan', { kode: b.dataset.tp }).then(() => { m.close(); go('sds', {}, { dariRiwayat: true }); }).catch(fail));
+  }).catch(fail);
+  gambar();
+};
+function sdsDetail(kode, ulang) {
+  call('sdsGet', { kode }).then(x => {
+    const blok = b => {
+      if (b.no === 2) return `<p>${esc(b.klasifikasi)}</p>${(b.pikto.length || b.nfpa) ? `<div class="sds-pkb">${b.pikto.map(p => `<div>${x.svg[p.kode] || ''}<div class="xs">${esc(p.kode)}<br>${esc(p.nama)}</div></div>`).join('')}${b.nfpa ? `<div>${x.svg.nfpa}<div class="xs">NFPA 704<br>${b.nfpa.kesehatan}-${b.nfpa.api}-${b.nfpa.reaktivitas}${b.nfpa.khusus ? ' ' + esc(b.nfpa.khusus) : ''}</div></div>` : ''}</div>` : ''}
+        ${b.sinyal ? `<p class="sds-sg ${b.sinyal === 'Bahaya' ? 'err' : 'warn'}">Kata sinyal: <b>${esc(b.sinyal.toUpperCase())}</b></p>` : ''}
+        ${b.hazard.length ? `<h4>Pernyataan bahaya</h4><table class="tbl sds-t">${b.hazard.map(h => `<tr><td class="mono nowrap">${esc(h.kode)}</td><td>${esc(h.teks)}</td></tr>`).join('')}</table>` : ''}
+        ${b.pencegahan.length ? `<h4>Pernyataan kehati-hatian</h4><table class="tbl sds-t">${b.pencegahan.map(h => `<tr><td class="mono nowrap">${esc(h.kode)}</td><td>${esc(h.teks)}</td></tr>`).join('')}</table>` : ''}
+        ${b.lain ? `<div class="alert warn small mt">${ic('triangle-alert')}<div>${esc(b.lain)}</div></div>` : ''}`;
+      return `<table class="tbl sds-t">${b.baris.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>${b.catatan ? `<p class="xs muted">${esc(b.catatan)}</p>` : ''}`;
+    };
+    const p3k = x.bagian[3].baris;
+    const m = modal({ title: 'SDS — ' + x.nama, size: 'xl', body: `<div class="sds-hd"><div><div class="b" style="font-size:18px">${esc(x.nama)}</div><div class="small muted">${esc(x.en)}${x.cas ? ' · CAS ' + esc(x.cas) : ''}${x.rumus ? ' · ' + esc(x.rumus) : ''}${x.sin ? ' · ' + esc(x.sin) : ''}</div>
+        <div class="row mt" style="gap:4px;flex-wrap:wrap">${sdsLabelSinyal(x)}<span class="badge ${x.penanganan === 'KHUSUS' ? 'warn' : ''}">${x.penanganan === 'KHUSUS' ? 'Bahan khusus' : 'Bahan umum'} (PLP)</span>${x.un && x.un !== '-' ? `<span class="badge">${esc(x.un)}</span>` : ''}</div></div>
+        <div class="sds-pkb">${x.pikto.map(k => `<div>${x.svg[k] || ''}</div>`).join('')}</div></div>
+      <div class="sds-dar"><b>${ic('siren')} Pertolongan pertama cepat</b><div class="grid g2 mt">${p3k.slice(0, 4).map(r => `<div><b class="small">${esc(r[0])}</b><div class="small">${esc(r[1])}</div></div>`).join('')}</div></div>
+      <div class="sds-nav">${x.bagian.map(b => `<a href="#" data-ke="${b.no}">${b.no}</a>`).join('')}</div>
+      <div class="sds-isi">${x.bagian.map(b => `<section id="sdsb-${b.no}"><h3>${b.no}. ${esc(b.judul)}</h3>${blok(b)}</section>`).join('')}</div>`,
+      footer: `<button class="btn" data-x>Tutup</button>${(SDS_CACHE || {}).staf || isStaff() ? `<button class="btn ghost" id="sd-ed">${ic('pencil')} ${x.adaBawaan && !x.tersimpan ? 'Sesuaikan' : 'Ubah'}</button>${x.tersimpan ? `<button class="btn ghost danger" id="sd-hp">${ic(x.adaBawaan ? 'rotate-ccw' : 'trash-2')} ${x.adaBawaan ? 'Kembalikan bawaan' : 'Hapus'}</button>` : x.adaBawaan ? `<button class="btn ghost" id="sd-sb">${ic('eye-off')} Sembunyikan</button>` : ''}<button class="btn" id="sd-lb">${ic('tag')} Label botol</button>` : ''}<button class="btn primary" id="sd-ck">${ic('printer')} Cetak / PDF</button>` });
+    icons();
+    $$('[data-ke]', m.el).forEach(a => a.onclick = e => { e.preventDefault(); const t = $('#sdsb-' + a.dataset.ke, m.el); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('#sd-ck', m.el).onclick = () => cetakDialog('SDS — ' + x.nama, null, (md, format) => call('sdsCetak', { kode: x.kode, format }));
+    if ($('#sd-lb', m.el)) $('#sd-lb', m.el).onclick = () => cetakDialog('Label botol — ' + x.nama, [{ v: '1', l: '1 label' }, { v: '4', l: '4 label' }, { v: '8', l: '8 label (1 halaman)' }], (md, format) => call('sdsLabel', { kode: x.kode, jumlah: md || 1, format }));
+    if ($('#sd-ed', m.el)) $('#sd-ed', m.el).onclick = () => { m.close(); sdsDaftar().then(d => sdsEditor(x, d, ulang)); };
+    if ($('#sd-hp', m.el)) $('#sd-hp', m.el).onclick = () => confirmBox(x.adaBawaan ? 'Kembalikan SDS ini ke isi bawaan SIMLAB?' : 'Hapus SDS buatan lab ini?', x.adaBawaan ? 'Kembalikan' : 'Hapus', !x.adaBawaan).then(y => y && call('sdsHapus', { kode: x.kode }).then(() => { m.close(); SDS_CACHE = null; ulang && ulang(); }).catch(fail));
+    if ($('#sd-sb', m.el)) $('#sd-sb', m.el).onclick = () => confirmBox('Sembunyikan SDS bawaan ini dari daftar? Dapat ditampilkan lagi kapan saja.', 'Sembunyikan').then(y => y && call('sdsHapus', { kode: x.kode, sembunyikan: true }).then(() => { m.close(); SDS_CACHE = null; ulang && ulang(); }).catch(fail));
+  }).catch(fail);
+}
+function sdsEditor(x, d, after) {
+  const r = (x && x.mentah) || { g: 'IRITAN', h: [], p: [], o: {} };
+  const o = r.o || {}, salin = !!(x && x.adaBawaan);
+  const kodeH = Object.keys(d.hTeks), kodeP = Object.keys(d.pTeks);
+  const pilihan = (nama, kode, teks, terpilih) => `<div class="sds-cb">${kode.map(k => `<label class="check xs" title="${esc(teks[k])}"><input type="checkbox" name="${nama}" value="${esc(k)}" ${terpilih.indexOf(k) >= 0 ? 'checked' : ''}> <b>${esc(k)}</b> ${esc(teks[k])}</label>`).join('')}</div>`;
+  const tf = (k, label, n) => fld(label, ta('o_' + k, o[k] || '', { attr: 'rows="' + (n || 2) + '"', ph: 'Kosongkan untuk memakai uraian bawaan kelompok bahaya' }));
+  const m = modal({ title: x ? (salin && !x.tersimpan ? 'Sesuaikan SDS — ' : 'Ubah SDS — ') + x.nama : 'SDS baru', size: 'xl', sticky: true, body: `<form id="sdf">
+    ${salin ? alertBox('info', 'Perubahan disimpan sebagai versi laboratorium; isi bawaan SIMLAB tetap tersedia dan dapat dikembalikan kapan saja.') : ''}
+    <h3>1. Identitas</h3><div class="grid g3">${fld('Nama bahan', inp('n', r.n || '', { req: 1, ph: 'mis. Asam sulfat 95–98%' }), { req: 1 })}${fld('Nama Inggris', inp('en', r.en || ''))}${fld('Nomor CAS', inp('cas', r.cas || '', { ph: '7664-93-9' }))}</div>
+    <div class="grid g4">${fld('Sinonim', inp('sin', r.sin || ''))}${fld('Rumus kimia', inp('rumus', r.rumus || ''))}${fld('Berat molekul (g/mol)', inp('bm', r.bm || ''))}${fld('Kode SDS', inp('kode', x ? x.kode : '', { ph: 'otomatis dari nama', attr: x ? 'readonly' : '' }))}</div>
+    ${fld('Penggunaan di laboratorium', inp('pakai', r.pakai || ''))}
+    <h3>2. Identifikasi bahaya</h3><div class="grid g3">${fld('Kelompok bahaya (menentukan uraian bawaan bagian 4–8, 10, 13)', `<select name="g">${opt(d.grup.map(g => ({ v: g.k, l: g.nama })), r.g || 'IRITAN')}</select>`)}${fld('Kata sinyal', `<select name="sinyal">${opt([{ v: '', l: 'Tidak ada' }, { v: 'Peringatan', l: 'Peringatan' }, { v: 'Bahaya', l: 'Bahaya' }], r.sinyal || '')}</select>`)}${fld('Kategori penanganan (PLP)', `<select name="lab">${opt([{ v: '', l: 'Otomatis dari klasifikasi' }, { v: 'UMUM', l: 'Bahan umum' }, { v: 'KHUSUS', l: 'Bahan khusus' }], r.lab || '')}</select>`)}</div>
+    <details open><summary class="b small">Pernyataan bahaya (H) — piktogram GHS dipilih otomatis</summary>${pilihan('h', kodeH, d.hTeks, (r.h || []).concat(r.euh || []))}</details>
+    <details><summary class="b small">Pernyataan kehati-hatian (P)</summary>${pilihan('p', kodeP, d.pTeks, r.p || [])}</details>
+    <div class="grid g4 mt">${['Kesehatan', 'Kebakaran', 'Reaktivitas'].map((l, i) => fld('NFPA ' + l + ' (0–4)', inp('nf' + i, r.nfpa ? r.nfpa[i] : '', { type: 'number', attr: 'min="0" max="4"' }))).join('')}${fld('NFPA khusus', inp('nf3', r.nfpa ? r.nfpa[3] : '', { ph: 'W, OX, ACID…' }))}</div>
+    ${fld('Catatan bahaya lain', ta('catatan', r.catatan || '', { attr: 'rows="2"' }))}
+    <h3>9. Sifat fisika & kimia</h3><div class="grid g4">${[['wujud', 'Wujud / warna'], ['bau', 'Bau'], ['ph', 'pH'], ['tl', 'Titik leleh'], ['td', 'Titik didih'], ['tn', 'Titik nyala'], ['ba', 'Batas ledak'], ['rho', 'Massa jenis']].map(z => fld(z[1], inp(z[0], r[z[0]] || ''))).join('')}</div>${fld('Kelarutan dalam air', inp('lar', r.lar || ''))}
+    <h3>10–12. Reaktivitas, toksikologi, ekologi</h3>${fld('Bahan yang tidak bercampur', ta('inkomp', r.inkomp || '', { attr: 'rows="2"' }))}${fld('Produk penguraian berbahaya', inp('urai', r.urai || ''))}
+    <div class="grid g3">${fld('LD50 oral', inp('ld50', r.ld50 || ''))}${fld('LC50 inhalasi', inp('lc50', r.lc50 || ''))}${fld('Nilai ambang batas (NAB)', inp('nab', r.nab || ''))}</div>
+    ${fld('Efek kesehatan', ta('efek', r.efek || '', { attr: 'rows="2"' }))}${fld('Ekotoksisitas', ta('ekol', r.ekol || '', { attr: 'rows="2"' }))}
+    <h3>14. Pengangkutan</h3><div class="grid g4">${fld('Nomor UN', inp('un', r.un || ''))}${fld('Kelas', inp('kls', r.kls || ''))}${fld('Kelompok kemasan', inp('pg', r.pg || ''))}${fld('Nama pengapalan', inp('nmA', r.nmA || ''))}</div>
+    <details class="mt"><summary class="b">Uraian khusus bahan ini (bagian 4–8, 10, 13) — opsional, menggantikan uraian bawaan kelompok</summary>
+      <div class="grid g2">${tf('inhal', '4. Bila terhirup')}${tf('kulit', '4. Bila terkena kulit')}${tf('mata', '4. Bila terkena mata')}${tf('telan', '4. Bila tertelan')}${tf('media', '5. Media pemadam')}${tf('khusus', '5. Bahaya khusus kebakaran')}${tf('bersih', '6. Pembersihan tumpahan')}${tf('tangani', '7. Penanganan')}${tf('simpan', '7. Penyimpanan')}${tf('apdTangan', '8. Pelindung tangan')}${tf('apdNapas', '8. Pelindung pernapasan')}${tf('stabil', '10. Stabilitas')}${tf('buang', '13. Pembuangan')}</div></details>
+    <p class="xs muted mt">Isi berdasarkan SDS resmi dari pemasok bahan Anda. SDS pemasok (PDF) juga dapat diunggah pada data stok bahan.</p></form>`,
+    footer: `<button class="btn" data-x>Batal</button><button class="btn primary" id="sdf-s">${ic('save')} Simpan SDS</button>` });
+  icons();
+  $('#sdf-s', m.el).onclick = () => {
+    const f = $('#sdf', m.el); if (!f.reportValidity()) return;
+    const fd = formData(f), ov = {};
+    Object.keys(fd).filter(k => /^o_/.test(k)).forEach(k => { if (String(fd[k]).trim()) ov[k.slice(2)] = fd[k]; });
+    const cek = n => $$('[name=' + n + ']', f).filter(c => c.checked).map(c => c.value);
+    const h = cek('h'), nf = [fd.nf0, fd.nf1, fd.nf2].every(z => String(z).trim() !== '') ? [fd.nf0, fd.nf1, fd.nf2, fd.nf3 || ''] : null;
+    const data = { n: fd.n, en: fd.en, cas: fd.cas, sin: fd.sin, rumus: fd.rumus, bm: fd.bm, pakai: fd.pakai, g: fd.g, sinyal: fd.sinyal, lab: fd.lab, h: h.filter(k => /^H/.test(k)), euh: h.filter(k => /^EUH/.test(k)), p: cek('p'), nfpa: nf,
+      catatan: fd.catatan, wujud: fd.wujud, bau: fd.bau, ph: fd.ph, tl: fd.tl, td: fd.td, tn: fd.tn, ba: fd.ba, rho: fd.rho, lar: fd.lar, inkomp: fd.inkomp, urai: fd.urai, ld50: fd.ld50, lc50: fd.lc50, nab: fd.nab,
+      efek: fd.efek, ekol: fd.ekol, un: fd.un, kls: fd.kls, pg: fd.pg, nmA: fd.nmA, o: Object.assign({}, (salin && !x.tersimpan) ? (r.o || {}) : {}, ov) };
+    call('sdsSimpan', { kode: x ? x.kode : fd.kode, data, timpa: !!x }).then(z => { m.close(); SDS_CACHE = null; toast('SDS tersimpan.', 'ok'); after && after(z); }).catch(fail);
+  };
+}
+function sdsPilihBind(el, b) {
+  const box = $('#bhf-sr', el); if (!box) return;
+  const hid = $('[name=sdsRef]', el), info = $('#bhf-si', el), pn = $('#bhf-pn', el), pnk = $('#bhf-pnk', el);
+  const PN = { UMUM: 'Penyimpanan dan penggunaan tanpa perlakuan khusus; risiko rendah.', KHUSUS: 'Memerlukan perlakuan khusus dalam penyimpanan, penggunaan, dan pembuangan (B3, mudah rusak/tidak stabil).' };
+  const tampilPn = () => { pnk.textContent = PN[pn.value] || 'Bahan umum: tanpa perlakuan khusus. Bahan khusus: perlu perlakuan khusus (B3, mudah rusak).'; };
+  pn.onchange = tampilPn; tampilPn();
+  sdsDaftar().then(d => {
+    const label = x => x.nama + (x.cas ? ' — CAS ' + x.cas : '');
+    $('#bhf-srl', el).innerHTML = d.rows.map(x => `<option value="${esc(label(x))}">`).join('');
+    const tunjuk = x => { info.innerHTML = x ? `${sdsPiktoHtml(x, 18)} ${sdsLabelSinyal(x)} <span class="muted">${esc(x.grupNama)}</span>` : '<span class="muted">Belum dipilih. Belum ada di pustaka? Tambahkan di menu Referensi SDS/MSDS.</span>'; icons(); };
+    const cari = () => { const t = box.value.trim().toLowerCase(); return d.rows.find(x => label(x).toLowerCase() === t) || d.rows.find(x => x.kode.toLowerCase() === t); };
+    const awal = d.rows.find(x => x.kode === hid.value); if (awal) box.value = label(awal); tunjuk(awal);
+    if (!hid.value && $('[name=nama]', el)) { const nm = () => { if (hid.value || box.value) return; const t = $('[name=nama]', el).value.trim().toLowerCase(); if (t.length < 4) return;
+      const c = d.rows.find(x => x.nama.toLowerCase().indexOf(t) === 0 || x.en.toLowerCase() === t); if (c) info.innerHTML = `<a href="#" id="bhf-sg">${ic('sparkles')} Gunakan SDS: ${esc(c.nama)}?</a>`, icons(), $('#bhf-sg', el).onclick = e => { e.preventDefault(); box.value = label(c); terap(c); }; };
+      $('[name=nama]', el).addEventListener('change', nm); }
+    const terap = x => {
+      hid.value = x ? x.kode : ''; tunjuk(x); if (!x) return;
+      const b3 = $('[name=b3]', el), kb = $('[name=kategoriBahaya]', el);
+      if (b3) b3.checked = x.b3 === 'YA';
+      if (kb && !kb.value.trim() && x.pikto.length) kb.value = x.pikto.map(k => (d.pikto[k] || k).split(' (')[0].toLowerCase()).join(', ');
+      if (!pn.value) { pn.value = x.penanganan; tampilPn(); }
+    };
+    box.addEventListener('change', () => terap(cari() || null));
+    $('#bhf-sx', el).onclick = () => { box.value = ''; hid.value = ''; tunjuk(null); };
+    $('#bhf-sv', el).onclick = () => { if (hid.value) sdsDetail(hid.value); else toast('Pilih SDS terlebih dahulu.', 'err'); };
+  }).catch(() => { info.textContent = 'Pustaka SDS tidak dapat dimuat.'; });
 }
 const SK_ST = { DRAF: ['Draf', ''], MENUNGGU_TTD: ['Menunggu tanda tangan', 'warn'], TERBIT: ['Terbit', 'ok'], BATAL: ['Batal', 'err'] };
 VIEWS.suratlab = async (v, args) => {
@@ -9683,7 +9846,7 @@ VIEWS.bahan = async v => {
     const q = F.q.toLowerCase();
     const L = d.rows.filter(b => (!F.kat || b.kategori === F.kat) && (!F.st || (F.st === 'KURANG' ? b.statusStok !== 'AMAN' : b.statusStok === F.st)) && (!q || (b.nama + ' ' + b.kode + ' ' + b.spesifikasi + ' ' + b.merek).toLowerCase().indexOf(q) >= 0));
     $('#bh-t', v).innerHTML = `<div class="card p0"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Kode</th><th>Bahan</th><th>Kategori</th><th class="num">Stok</th><th class="num">Min.</th><th>Lokasi</th><th class="num">Pakai 12 bln</th><th></th></tr></thead><tbody>
-      ${L.map(b => `<tr><td class="mono small">${esc(b.kode)}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap">${b.thumb ? `<img src="${b.thumb}" class="bh-th" data-bhf="${esc(b.id)}" alt="">` : `<span class="lf-ic c-blue">${ic('flask-conical')}</span>`}<div><div class="b small">${esc(b.nama)} ${b.b3 === 'YA' ? `<span class="badge err" title="${esc(b.kategoriBahaya || 'Bahan berbahaya')}">B3</span>` : ''}${b.sdsIds && b.sdsIds.length ? ` <button class="btn xs" data-bk="${esc(b.sdsIds[0])}" title="SDS">SDS</button>` : b.sdsUrl ? ` <a class="btn xs" href="${esc(b.sdsUrl)}" target="_blank" rel="noopener">SDS</a>` : ''}</div><div class="xs muted">${esc(b.spesifikasi).slice(0, 120)}${b.merek ? ' · ' + esc(b.merek) : ''}</div></div></div></td>
+      ${L.map(b => `<tr><td class="mono small">${esc(b.kode)}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap">${b.thumb ? `<img src="${b.thumb}" class="bh-th" data-bhf="${esc(b.id)}" alt="">` : `<span class="lf-ic c-blue">${ic('flask-conical')}</span>`}<div><div class="b small">${esc(b.nama)} ${b.b3 === 'YA' ? `<span class="badge err" title="${esc(b.kategoriBahaya || 'Bahan berbahaya')}">B3</span>` : ''}${b.penanganan ? ` <span class="badge ${b.penanganan === 'KHUSUS' ? 'warn' : ''}" title="Kategori penanganan (Standar PLP)">${b.penanganan === 'KHUSUS' ? 'Khusus' : 'Umum'}</span>` : ''}${b.sdsRef ? ` <button class="btn xs primary" data-sdsr="${esc(b.sdsRef)}" title="SDS pustaka: ${esc(b.sdsInfo ? b.sdsInfo.nama : b.sdsRef)}">${ic('shield-alert')} SDS</button>` : ''}${b.sdsIds && b.sdsIds.length ? ` <button class="btn xs" data-bk="${esc(b.sdsIds[0])}" title="SDS">SDS</button>` : b.sdsUrl ? ` <a class="btn xs" href="${esc(b.sdsUrl)}" target="_blank" rel="noopener">SDS</a>` : ''}</div><div class="xs muted">${esc(b.spesifikasi).slice(0, 120)}${b.merek ? ' · ' + esc(b.merek) : ''}</div></div></div></td>
         <td class="small">${esc(b.kategori)}</td><td class="num"><b>${fmtJ(b.stok)}</b> <span class="xs muted">${esc(b.satuan)}</span><div>${badgeStok(b.statusStok)}</div></td><td class="num small">${fmtJ(b.stokMin)}</td><td class="small">${esc(b.lokasi || '-')}</td><td class="num small">${fmtJ(b.pakai12)}</td>
         <td class="nowrap"><button class="btn sm" data-bm="KELUAR" data-id="${esc(b.id)}" title="Catat pemakaian">${ic('minus-circle')} Pakai</button><button class="btn sm" data-bm="MASUK" data-id="${esc(b.id)}" title="Tambah stok">${ic('plus-circle')}</button><button class="btn sm" data-bm="OPNAME" data-id="${esc(b.id)}" title="Stok opname (sesuaikan dengan stok fisik)">${ic('clipboard-check')}</button>
           <button class="btn sm ghost" data-be="${esc(b.id)}" title="Ubah">${ic('pencil')}</button><button class="btn sm ghost" data-br="${esc(b.id)}" title="Riwayat">${ic('history')}</button><button class="btn sm ghost" data-bks="${esc(b.id)}" title="Cetak kartu stok">${ic('id-card')}</button><button class="btn sm ghost danger" data-bx="${esc(b.id)}" title="Hapus">${ic('trash-2')}</button></td></tr>`).join('') || `<tr><td colspan="8">${emptyBox(d.rows.length ? 'Tidak ada bahan yang cocok dengan filter.' : 'Belum ada bahan. Tambahkan bahan atau terima bahan dari pengajuan.')}</td></tr>`}</tbody></table></div></div>`;
@@ -9692,6 +9855,7 @@ VIEWS.bahan = async v => {
     $$('[data-be]', v).forEach(b => b.onclick = () => bahanForm(d.rows.find(x => x.id === b.dataset.be), d, muat));
     $$('[data-br]', v).forEach(b => b.onclick = () => bahanRiwayat(d.rows.find(x => x.id === b.dataset.br)));
     bindBerkas(v);
+    $$('[data-sdsr]', v).forEach(b => b.onclick = () => sdsDetail(b.dataset.sdsr));
     $$('[data-bks]', v).forEach(b => b.onclick = () => cetakDialog('Kartu stok bahan', null, (mode, format) => call('cetakStokBahan', { mode: 'KARTU', bahanId: b.dataset.bks, format })));
     $$('[data-bhf]', v).forEach(im => im.onclick = () => call('bahanFoto', { id: im.dataset.bhf }).then(f => previewFile(f, 'Foto bahan')).catch(fail));
     $$('[data-bx]', v).forEach(b => b.onclick = () => { const x = d.rows.find(z => z.id === b.dataset.bx); confirmBox('Hapus "' + x.nama + '" dari daftar stok? Bahan yang sudah punya riwayat mutasi atau tercantum di pengajuan akan dinonaktifkan (riwayat tetap tersimpan).', 'Hapus', true).then(y => y && call('bahanHapus', { id: x.id }).then(r => { toast(r.nonaktif ? 'Bahan dinonaktifkan.' : 'Bahan dihapus.', 'ok'); muat(); }).catch(fail)); });
@@ -9718,10 +9882,13 @@ function bahanForm(b, d, after) {
     <div class="grid g4">${fld('Satuan / kemasan', inp('satuan', b.satuan, { req: 1, ph: 'mis. Liter, botol, dos' }), { req: 1 })}${fld('Merek', inp('merek', b.merek))}${baru ? fld('Stok awal', inp('stokAwal', 0, { type: 'number', attr: 'min="0" step="any"' })) : fld('Stok saat ini', `<input value="${fmtJ(b.stok)} ${esc(b.satuan)}" disabled>`, { hint: 'Ubah stok melalui Pakai / Tambah / Opname.' })}${fld('Stok minimum', inp('stokMin', b.stokMin, { type: 'number', attr: 'min="0" step="any"' }), { hint: 'Di bawah/sama dengan ini → menipis.' })}</div>
     <div class="grid g3">${fld('Lokasi penyimpanan', inp('lokasi', b.lokasi, { ph: 'mis. Lemari kimia A' }))}${fld('Harga satuan (Rp)', inp('hargaSatuan', b.hargaSatuan, { type: 'number', attr: 'min="0"' }))}${baru ? '' : fld('Status', `<select name="aktif">${opt([{ v: 'YA', l: 'Aktif' }, { v: 'TIDAK', l: 'Nonaktif' }], b.aktif === 'TIDAK' ? 'TIDAK' : 'YA')}</select>`)}</div>
     ${fld('Catatan', inp('catatan', b.catatan))}
+    <div class="card mb bhf-sds"><div class="grid g2">${fld('Referensi SDS/MSDS dari pustaka SIMLAB', `<div class="row" style="gap:6px"><input id="bhf-sr" list="bhf-srl" placeholder="Ketik nama/CAS, mis. asam sulfat" autocomplete="off" value=""><input type="hidden" name="sdsRef" value="${esc(b.sdsRef || '')}"><button type="button" class="btn sm" id="bhf-sv" title="Lihat SDS">${ic('eye')}</button><button type="button" class="btn sm ghost" id="bhf-sx" title="Lepas">${ic('x')}</button></div><datalist id="bhf-srl"></datalist><div class="xs mt" id="bhf-si"></div>`, { hint: 'Pilih SDS yang sesuai; status B3, kategori bahaya, dan kategori penanganan terisi otomatis.' })}
+      ${fld('Kategori bahan berdasarkan penanganan (Standar PLP)', `<select name="penanganan" id="bhf-pn">${opt([{ v: '', l: '— belum ditentukan —' }, { v: 'UMUM', l: 'Bahan umum' }, { v: 'KHUSUS', l: 'Bahan khusus' }], b.penanganan || '')}</select><div class="xs muted mt" id="bhf-pnk"></div>`)}</div></div>
     <div class="card mb" style="background:#fff7ed"><label class="check"><input type="checkbox" name="b3" ${b.b3 === 'YA' ? 'checked' : ''}> <b>Bahan berbahaya (B3)</b> — masuk inventaris bahan berbahaya</label><div class="grid g3 mt">${fld('Kategori bahaya', inp('kategoriBahaya', b.kategoriBahaya, { ph: 'mis. korosif, mudah terbakar, toksik' }))}${fld('Tautan SDS/MSDS', inp('sdsUrl', b.sdsUrl, { ph: 'https:\u002F\u002F…' }))}${fld('Berkas SDS/MSDS (PDF)', '<input type="file" id="bhf-sds" accept=".pdf,.jpg,.jpeg,.png">', { hint: (b.sdsIds || []).length ? (b.sdsIds.length + ' berkas tersimpan') : '' })}</div></div>
     ${lbFotoInput('bhf-f', 'Foto bahan (opsional)', 1, false)}</form>`,
     footer: `<button class="btn" data-x>Batal</button><button class="btn primary" id="bhf-s">${ic('save')} Simpan</button>` });
   const foto = lbFotoBind(m.el, 'bhf-f', 1); kodeOtomatis(m.el, 'bahan', baru);
+  sdsPilihBind(m.el, b);
   $('#bhf-s', m.el).onclick = async () => { const f = $('#bhf', m.el); if (!f.reportValidity()) return;
     try { const sds = await berkasDari($('#bhf-sds', m.el), 1); await call('bahanSimpan', Object.assign(formData(f), { id: b.id, foto: foto[0] || null, sds, b3: $('[name=b3]', m.el).checked ? 'YA' : 'TIDAK' })); m.close(); toast('Bahan tersimpan.', 'ok'); after && after(); } catch (e) { fail(e); } };
 }
