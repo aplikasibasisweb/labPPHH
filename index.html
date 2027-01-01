@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <title>Lab Panel — PPHH</title>
   <link rel="icon" href="https://drive.google.com/uc?export=download&amp;id=1BK82-0GB5RbJt6h3zPZYyBGmXbETzXEu&amp;format=png">
-  <script>window.SIMLAB_API = "https://script.google.com/a/unhas.ac.id/macros/s/AKfycbxP0e4-bnroST1Fvi1f9bS9p1FgoHVpimq03kXGP1oMGftzhduaCqcjGUDGJld0CXcfYA/exec"; window.SIMLAB_DIBANGUN = "2026-12-28 21:04";</script>
+  <script>window.SIMLAB_API = "https://script.google.com/a/unhas.ac.id/macros/s/AKfycbxP0e4-bnroST1Fvi1f9bS9p1FgoHVpimq03kXGP1oMGftzhduaCqcjGUDGJld0CXcfYA/exec"; window.SIMLAB_DIBANGUN = "2027-01-01 21:35";</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -455,7 +455,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:13px}
 .ag-foto{width:96px;height:96px;object-fit:cover;border-radius:12px;flex:0 0 96px}.ag-foto.ph{display:flex;align-items:center;justify-content:center;background:#f1f5f9;color:#94a3b8}.agenda-alat.perhatian{border-color:#f59e0b;box-shadow:0 0 0 2px #fde68a}
 .sec-h{font-size:17px;margin:18px 0 10px;display:flex;gap:8px;align-items:center}.chip img{width:20px;height:20px;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:4px}.chip.aktif{background:#dbeafe;border-color:#93c5fd}.chip.bahaya{background:#fee2e2;border-color:#fca5a5}.ag-tbl td{padding:5px 8px}
 .lok-h{margin:18px 0 10px;font-size:15px;display:flex;align-items:center;gap:6px}.lk-tree{border:1px solid var(--line);border-radius:10px;overflow:hidden}.lk-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line)}.lk-row:first-child{border-top:0}.badge.violet{background:#ede9fe;color:#6d28d9}
-.pos-box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}.grid>.card{min-width:0}.ku-alur{width:100%}@media(max-width:640px){.ku-alur td,.ku-alur th{font-size:12px;padding:4px}.ku-alur td:first-child{min-width:100px}}.ku-alur td,.ku-alur th{padding:5px 6px;font-size:13px}.ku-alur td:first-child{min-width:130px}.ku-alur tr[data-lihat]{cursor:pointer}.ku-alur tr[data-lihat]:hover td,.ku-pos:hover{background:#f8fafc}.ku-alur tr.b td{border-top:2px solid var(--line)}.num.neg{color:#b91c1c}
+.pos-box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}.ref-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:5px}.chip.ref{font-size:12px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kc-box summary{list-style:none}.kc-box summary::-webkit-details-marker{display:none}.pn-ref .pn-sug{margin-top:2px}.grid>.card{min-width:0}.ku-alur{width:100%}@media(max-width:640px){.ku-alur td,.ku-alur th{font-size:12px;padding:4px}.ku-alur td:first-child{min-width:100px}}.ku-alur td,.ku-alur th{padding:5px 6px;font-size:13px}.ku-alur td:first-child{min-width:130px}.ku-alur tr[data-lihat]{cursor:pointer}.ku-alur tr[data-lihat]:hover td,.ku-pos:hover{background:#f8fafc}.ku-alur tr.b td{border-top:2px solid var(--line)}.num.neg{color:#b91c1c}
 .dg-list{display:flex;flex-direction:column;gap:8px}.dg-item{display:flex;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.dg-item.no{border-color:#fca5a5;background:#fef2f2}.dg-ic{font-weight:800;font-size:16px;width:18px}.dg-item.ok .dg-ic{color:#16a34a}.dg-item.no .dg-ic{color:#dc2626}.chip.err{background:#fee2e2;color:#b91c1c}
 .km-list{display:flex;flex-direction:column;gap:8px}.km-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.km-item input{margin-top:3px;width:18px;height:18px}.km-item.off{opacity:.65;cursor:default}
 .izin-card{border-left:4px solid var(--primary,#2563eb)}.izin-kode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:34px;font-weight:800;letter-spacing:.18em;margin:4px 0}.izin-box{border:1px dashed var(--line)}
@@ -716,7 +716,7 @@ const STAFF = ['ADMIN', 'PENGELOLA'];
 const isStaff = () => !!S.user && (STAFF.includes(S.user.role) || !!S.user.kepalaLab || !!S.user.laboran);
 const peranLab = () => !!S.user && (!!S.user.kepalaLab || !!S.user.laboran);
 const isAdmin = () => !!S.user && S.user.role === 'ADMIN';
-const VERSI_INDEX = "3.40.0";
+const VERSI_INDEX = "3.41.0";
 const ROLE_LABEL = { ADMIN: 'Admin', PENGELOLA: 'Pengelola Lab', DOSEN: 'Dosen', MAHASISWA: 'Mahasiswa', TAMU: 'Tamu' };
 
 const store = {
@@ -1673,6 +1673,12 @@ function drawQR() {
       ${a.wajibKembali === 'YA' ? `<div class="mt">${alertBox('warn', 'Setelah selesai, alat ini wajib dikembalikan kepada laboran/pengelola: pindai QR salah satu alat yang Anda pakai, buka tab "Selesai / kembalikan", lalu pilih alatnya.', 'Alat wajib dikembalikan')}</div>` : ''}
       ${a.parameterLabel ? `<div class="mt">${alertBox('info', `Alat ini berparameter ${a.parameterLabel.toLowerCase()} (${a.parameterSatuan}). Dalam satu unit, pemakaian bersamaan hanya diizinkan pada ${a.parameterLabel.toLowerCase()} yang sama.`)}</div>` : ''}
     </div>
+    ${QR.opsi ? '' : `<details class="card mb kc-box" ${simpanLokal('simlab_kc') ? 'open' : ''}><summary class="row" style="gap:8px;cursor:pointer">${ic('key-round')}<b>Check-in / check-out cepat dengan kode pribadi</b><span class="xs muted">untuk laboran dan pengguna yang diaktifkan pengelola</span></summary>
+      <form id="kc-f" class="row mt" style="gap:6px;flex-wrap:wrap"><input type="password" id="kc-k" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Kode pribadi (4–8 angka)" style="max-width:220px;letter-spacing:.2em" required>
+        ${a.parameterLabel ? `<input type="number" id="kc-par" step="any" placeholder="${esc(a.parameterLabel)} (${esc(a.parameterSatuan || '')})" style="max-width:150px" title="Wajib untuk check-in; tidak perlu saat check-out">` : ''}
+        <select id="kc-kat" style="width:auto">${opt(['Lainnya', 'Pemeliharaan', 'Kalibrasi', 'Dosen', 'Penelitian', 'Praktikum', 'Pengujian Layanan', 'Pengabdian'].map(x => ({ v: x, l: x })), simpanLokal('simlab_kc_kat') || '', 'Kategori otomatis')}</select>
+        <button class="btn primary">${ic('log-in')} Check-in / check-out</button></form>
+      <div class="xs muted mt">Masukkan kode sekali saat mulai memakai alat (check-in) dan sekali lagi saat selesai (check-out). Durasi pemakaian tercatat otomatis tanpa mengisi formulir.</div><div id="kc-r" class="mt"></div></details>`}
     <div class="row mb" style="justify-content:flex-end"><button type="button" class="btn sm" id="qr-pinjam">${ic('package-open')} Pinjam & bawa keluar lab</button></div>
     <div class="tabs" id="qr-tabs"><button class="active" data-t="form">Catat penggunaan</button><button data-t="kembali">Selesai / kembalikan</button><button data-t="sop">SOP alat</button><button data-t="jadwal">Jadwal 7 hari</button></div>
     <div data-p="form"><div class="card" id="qr-form"></div></div>
@@ -1689,6 +1695,18 @@ function drawQR() {
     $$('#qr-root [data-p]').forEach(p => p.classList.toggle('hidden', p.dataset.p !== b.dataset.t));
   });
   bindSop(root);
+  if ($('#kc-f')) $('#kc-f').onsubmit = e => {
+    e.preventDefault();
+    const k = $('#kc-k').value.trim(), kat = $('#kc-kat').value, btn = $('#kc-f button'); if (!/^\d{4,8}$/.test(k)) return toast('Kode berupa 4–8 angka.', 'err');
+    simpanLokal('simlab_kc', '1'); simpanLokal('simlab_kc_kat', kat); btn.disabled = true;
+    call('kodeCepatPakai', { alatId: a.id, kode: k, kategori: kat, unitId: QR.info.unitPilih || '', parameterNilai: $('#kc-par') ? $('#kc-par').value : '' }).then(r => {
+      $('#kc-k').value = '';
+      $('#kc-r').innerHTML = r.aksi === 'CHECKIN' ? alertBox('ok', r.nama + ' mulai memakai ' + r.alat + (r.unit ? ' (' + r.unit + ')' : '') + ' pukul ' + lbJam(r.mulai) + ' · kategori ' + r.kategori + '. Masukkan kode yang sama saat selesai untuk check-out (bila lupa, pemakaian tercatat berakhir ' + r.jamMaks + ' jam kemudian).', 'Check-in tercatat')
+        : r.aksi === 'CHECKOUT' ? alertBox('ok', r.nama + ' selesai memakai ' + r.alat + (r.unit ? ' (' + r.unit + ')' : '') + ': ' + lbJam(r.mulai) + '–' + lbJam(r.selesai) + ' · durasi ' + durasiTeks(r.durasiMenit) + '.', 'Check-out tercatat')
+        : r.aksi === 'PARAMETER' ? alertBox('warn', r.pesan, 'Lengkapi ' + (a.parameterLabel || 'parameter')) : alertBox('warn', r.pesan, 'Check-in tidak dapat dilakukan');
+      icons();
+    }).catch(er => { $('#kc-r').innerHTML = alertBox('error', er.message || er); icons(); }).finally(() => { btn.disabled = false; });
+  };
   drawQRStep1();
   drawKembali();
 }
@@ -1907,6 +1925,7 @@ function drawQRStep2() {
   $('#qr-back').onclick = drawQRStep1;
   const f = $('#qr-f');
   const durSel = $('[name=durasiMenit]', f);
+  const ingatIsian = isianQrPasang(f, r, a, sig, durSel);
   const getDur = () => durSel.value === 'custom' ? +($('[name=durasiCustom]', f).value || 0) : +durSel.value;
   let t = null;
   const tampil = k => {
@@ -1936,6 +1955,7 @@ function drawQRStep2() {
     simpanLokal('simlab_hp_' + (QR.akses.nim || ''), d.hp);
     call('qrSubmit', payload).then(res => {
       if (res.saved) {
+        try { ingatIsian({ tujuan: d.tujuan, jumlahSampel: d.jumlahSampel, durasiMenit: payload.durasiMenit, parameterNilai: d.parameterNilai, ttd: payload.ttd }); } catch (e) { }
         box.innerHTML = `<div style="text-align:center;padding:10px 0">${ic('check-circle-2', 'big-ok')}<h2 class="mt">Penggunaan tercatat</h2>
           <p>${esc(res.nama)} · <b>${esc(res.alat)}</b>${res.unit ? ' · <b>' + esc(res.unit) + '</b>' : ''}<br>${tglJam(res.mulai)} s.d. ${tglJam(res.selesai)}</p>
           ${res.biaya && tampilKebijakan() ? `<p class="small">Biaya: <b>${esc(res.biaya.label)}</b>${res.biaya.catatan ? ' — ' + esc(res.biaya.catatan) : ''}</p>` : ''}
@@ -1958,6 +1978,63 @@ function drawQRStep2() {
   };
 }
 
+function refPotong(v, n) { v = String(v || ''); n = n || 70; return v.length > n ? v.slice(0, n - 1) + '…' : v; }
+function refUnik(arr, maks) { const out = [], lihat = {}; (arr || []).forEach(v => { v = String(v || '').trim(); const k = v.toLowerCase(); if (v && !lihat[k]) { lihat[k] = 1; out.push(v); } }); return out.slice(0, maks || 8); }
+function refChips(vals, nama, judul) { vals = refUnik(vals); if (!vals.length) return ''; return `<div class="ref-row" data-ref-for="${esc(nama)}"><span class="xs muted">${ic('history')} ${esc(judul || 'Isian sebelumnya')}:</span>${vals.map(v => `<button type="button" class="chip ref" data-ref="${esc(v)}" title="${esc(v)}">${esc(refPotong(v))}</button>`).join('')}</div>`; }
+function pasangRef(root, nama, vals, judul) { const el = $('[name="' + nama + '"]', root); if (!el || !refUnik(vals).length) return; (el.closest('.field') || el.parentNode).insertAdjacentHTML('beforeend', refChips(vals, nama, judul)); bindRef(root); }
+function bindRef(root) { $$('.ref-row [data-ref]', root).forEach(b => b.onclick = () => { const el = $('[name="' + b.closest('.ref-row').dataset.refFor + '"]', root); if (!el) return; el.value = b.dataset.ref; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); el.focus(); }); icons(); }
+function isianLokal(nim) { try { return JSON.parse(simpanLokal('simlab_isian_' + String(nim || '').toUpperCase()) || '{}') || {}; } catch (e) { return {}; } }
+function isianLokalSimpan(nim, daftar, nilai) {
+  if (!nim) return; const o = isianLokal(nim);
+  Object.keys(daftar || {}).forEach(k => { o[k] = refUnik([daftar[k]].concat(o[k] || []), 8); });
+  Object.keys(nilai || {}).forEach(k => { if (nilai[k] === null) delete o[k]; else o[k] = nilai[k]; });
+  simpanLokal('simlab_isian_' + String(nim).toUpperCase(), JSON.stringify(o));
+}
+function pnRefCheckinHtml(d, kegiatanAda) {
+  const rw = (d.riwayat || []).slice().sort((a, b) => a.checkinAt < b.checkinAt ? 1 : -1), last = rw.find(x => (x.rencana || []).length);
+  const frek = {}; rw.forEach(x => (x.rencana || []).forEach(r => { const t = String(r.t || '').trim(); if (t) frek[t] = (frek[t] || 0) + 1; }));
+  const ada = (kegiatanAda || []).map(x => String(x).toLowerCase());
+  const hist = Object.keys(frek).sort((a, b) => frek[b] - frek[a]).filter(t => ada.indexOf(t.toLowerCase()) < 0).slice(0, 12);
+  const sel = rw.find(x => x.status === 'SELESAI' && x.rencanaBesok);
+  const besok = sel ? refUnik(String(sel.rencanaBesok).split(/\n|;|•/).map(x => x.replace(/^[\s\-–\d.)]+/, '').trim()).filter(x => x.length > 2), 8) : [];
+  if (!hist.length && !besok.length) return '';
+  return `<div class="pn-ref">${besok.length ? `<div class="xs b mt">${ic('calendar-check')} Rencana dari catatan ${tgl(sel.tanggal)}</div><div class="pn-sug">${besok.map(k => `<button type="button" class="chip" data-sg="${esc(k)}">+ ${esc(refPotong(k, 80))}</button>`).join('')}</div>` : ''}
+    ${hist.length ? `<div class="xs b mt">${ic('history')} Kegiatan yang pernah Anda kerjakan</div><div class="pn-sug">${hist.map(k => `<button type="button" class="chip" data-sg="${esc(k)}">+ ${esc(refPotong(k, 80))}</button>`).join('')}</div>` : ''}
+    ${last ? `<button type="button" class="btn sm mt" id="pn-ulang">${ic('repeat')} Pakai semua kegiatan ${tgl(last.tanggal)} (${last.rencana.length})</button>` : ''}</div>`;
+}
+function pnRefLokasiHtml(d) {
+  const L = refUnik((d.riwayat || []).slice().sort((a, b) => a.checkinAt < b.checkinAt ? 1 : -1).map(x => x.lokasi), 5);
+  return L.length ? `<div class="ref-row">${'<span class="xs muted">' + ic('map-pin') + ' Lokasi sebelumnya:</span>'}${L.map(v => `<button type="button" class="chip ref" data-lok="${esc(v)}">${esc(refPotong(v, 60))}</button>`).join('')}</div>` : '';
+}
+function pnRefCheckoutPasang(ak, riwayat, logId) {
+  const rw = (riwayat || []).filter(x => x.id !== logId && x.status === 'SELESAI').sort((a, b) => a.checkinAt < b.checkinAt ? 1 : -1);
+  const fh = $('[name=hasil]', ak); if (!fh) return;
+  (fh.closest('.field') || fh.parentNode).insertAdjacentHTML('beforeend', `<div class="row mt" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn xs" id="pn-susun">${ic('wand-sparkles')} Susun dari kegiatan yang dicentang</button>${rw[0] ? `<button type="button" class="btn xs ghost" id="pn-sama">${ic('copy')} Isi seperti catatan ${tgl(rw[0].tanggal)}</button>` : ''}</div>`);
+  pasangRef(ak, 'hasil', rw.map(x => x.hasil), 'Hasil sebelumnya');
+  pasangRef(ak, 'kendala', rw.map(x => x.kendala), 'Kendala sebelumnya');
+  pasangRef(ak, 'rencanaBesok', rw.map(x => x.rencanaBesok), 'Rencana sebelumnya');
+  $('#pn-susun', ak).onclick = () => {
+    const dicek = $$('[name=selesai]', ak).filter(c => c.checked).map(c => c.parentNode.textContent.trim()), tb = $$('#pn-tbl .chip', ak).map(c => c.firstChild ? c.firstChild.textContent.trim() : '');
+    const semua = dicek.concat(tb).filter(Boolean); if (!semua.length) return toast('Centang kegiatan yang selesai terlebih dahulu.', 'err');
+    fh.value = 'Menyelesaikan: ' + semua.join('; ') + '.'; fh.focus();
+  };
+  if ($('#pn-sama', ak)) $('#pn-sama', ak).onclick = () => { const x = rw[0]; fh.value = x.hasil || ''; if ($('[name=kendala]', ak)) $('[name=kendala]', ak).value = x.kendala || ''; if ($('[name=rencanaBesok]', ak)) $('[name=rencanaBesok]', ak).value = x.rencanaBesok || ''; toast('Diisi dari catatan ' + tgl(x.tanggal) + ' — sesuaikan bila perlu.'); };
+  icons();
+}
+function isianQrPasang(f, r, a, sig, durSel) {
+  const nim = r.nim || (QR.ident && QR.ident.nim) || '', lok = isianLokal(nim), srv = (QR.info.me && QR.info.me.isian) || {};
+  pasangRef(f, 'tujuan', (lok.tujuan || []).concat(srv.tujuan || []), 'Tujuan sebelumnya');
+  pasangRef(f, 'jumlahSampel', (lok.jumlahSampel || []).concat(srv.jumlahSampel || []), 'Sebelumnya');
+  if (a.parameterLabel) pasangRef(f, 'parameterNilai', [lok['par_' + a.id] || srv.parameter].filter(Boolean), 'Terakhir');
+  const dur = +(lok['dur_' + a.id] || srv.durasi || 0);
+  if (dur && durSel) { if ($$('option', durSel).some(o => +o.value === dur)) durSel.value = String(dur); else { durSel.value = 'custom'; $('#dur-custom').classList.remove('hidden'); $('[name=durasiCustom]', f).value = dur; } durSel.insertAdjacentHTML('afterend', `<div class="xs muted">${ic('history')} Durasi terakhir Anda pada alat ini: ${durasiTeks(dur)}</div>`); }
+  const sw = $('#sig-clear').parentNode;
+  sw.insertAdjacentHTML('afterend', `${lok.ttd ? `<button type="button" class="btn sm mt" id="sig-last">${ic('signature')} Pakai tanda tangan terakhir</button>` : ''}<label class="check small mt"><input type="checkbox" id="sig-ingat" ${lok.ttd ? 'checked' : ''}> Simpan tanda tangan di perangkat ini untuk pencatatan berikutnya</label>`);
+  if ($('#sig-last')) $('#sig-last').onclick = () => sig.muat(lok.ttd);
+  icons();
+  return d => isianLokalSimpan(nim, { tujuan: d.tujuan, jumlahSampel: d.jumlahSampel }, Object.assign({ ['dur_' + a.id]: d.durasiMenit }, a.parameterLabel && d.parameterNilai !== '' ? { ['par_' + a.id]: d.parameterNilai } : {}, { ttd: $('#sig-ingat') && $('#sig-ingat').checked ? d.ttd : null }));
+}
+
 function signaturePad(cv) {
   const ctx = cv.getContext('2d');
   let drawing = false, dirty = false;
@@ -1970,6 +2047,7 @@ function signaturePad(cv) {
   return {
     clear: () => { ctx.clearRect(0, 0, cv.width, cv.height); dirty = false; },
     isEmpty: () => !dirty,
+    muat: url => { const im = new Image(); im.onload = () => { ctx.clearRect(0, 0, cv.width, cv.height); const sc = Math.min(cv.width / im.width, cv.height / im.height); ctx.drawImage(im, (cv.width - im.width * sc) / 2, (cv.height - im.height * sc) / 2, im.width * sc, im.height * sc); dirty = true; }; im.src = url; dirty = true; },
     toDataURL: () => {
       const max = 600, sc = Math.min(1, max / cv.width);
       const c2 = document.createElement('canvas'); c2.width = Math.round(cv.width * sc); c2.height = Math.round(cv.height * sc);
@@ -2318,7 +2396,7 @@ VIEWS.alat = async v => {
     <select id="al-c" style="width:auto">${opt(['Baik', 'Rusak Ringan', 'Rusak Berat', 'Dalam Perbaikan', 'Kalibrasi'], '', 'Semua kondisi')}</select>
     <select id="al-p" style="width:auto" title="Kategori peralatan laboratorium (PLP)">${opt([{ v: '1', l: 'Kategori 1' }, { v: '2', l: 'Kategori 2' }, { v: '3', l: 'Kategori 3' }, { v: '0', l: 'Belum dikategorikan' }], '', 'Semua kategori PLP')}</select>
     ${lok.length ? `<select id="al-l" style="width:auto;max-width:240px">${opsiLokasi(lok, S.alLok || '', 'Semua lokasi')}</select>` : ''}
-    ${isStaff() ? `<button class="btn" id="al-lok">${ic('map-pin')} Lokasi</button><button class="btn primary" id="al-add">${ic('plus')} Tambah alat</button>` : S.user ? `<button class="btn" id="al-kode">${ic('key-round')} Tambah alat dengan kode</button>` : ''}</div></div>
+    ${isStaff() ? `<button class="btn" id="al-lok">${ic('map-pin')} Lokasi</button><button class="btn" id="al-kat">${ic('library')} Katalog alat & SOP</button><button class="btn primary" id="al-add">${ic('plus')} Tambah alat</button>` : S.user ? `<button class="btn" id="al-kode">${ic('key-round')} Tambah alat dengan kode</button>` : ''}</div></div>
     ${list.some(a => a.kepemilikan === 'DOSEN') ? `<p class="xs muted mb">${ic('lock')} Alat bertanda <b>milik dosen</b> hanya tampil bagi pengelola, dosen pemilik, dan pengguna yang telah disetujui.</p>` : ''}<div id="al-grid"></div>`;
   const grupLokasi = a => { const x = lm[a.lokasiId]; return x ? x.path.slice(0, 2).join(' › ') : (a.lokasi || 'Lokasi belum diatur'); };
   const urutGrup = g => { const x = lok.find(y => y.path.slice(0, 2).join(' › ') === g); return x ? '0' + String(lok.indexOf(x)).padStart(4, '0') : '1' + g; };
@@ -2335,6 +2413,7 @@ VIEWS.alat = async v => {
   ['#al-q', '#al-k', '#al-c', '#al-l', '#al-p'].forEach(s => $(s) && $(s).addEventListener('input', draw));
   if ($('#al-l')) $('#al-l').addEventListener('change', draw);
   if ($('#al-add')) $('#al-add').onclick = () => alatForm();
+  if ($('#al-kat')) $('#al-kat').onclick = () => katalogModal('alat', () => go('alat'));
   if ($('#al-lok')) $('#al-lok').onclick = () => lokasiManager(() => go('alat'));
   if ($('#al-kode')) $('#al-kode').onclick = () => {
     const m = modal({ title: 'Tambah alat dengan kode', body: `<p class="small">Alat milik dosen hanya dapat digunakan atas persetujuan pengelola laboratorium. Masukkan <b>kode akses alat</b> yang diberikan pengelola/laboran; alat akan muncul di daftar Anda dan dapat dipakai melalui QR alat.</p>
@@ -2344,6 +2423,113 @@ VIEWS.alat = async v => {
   };
   draw();
 };
+
+function durasiTeks(m) { m = Math.max(0, Math.round(+m || 0)); const j = Math.floor(m / 60), n = m % 60; return (j ? j + ' jam ' : '') + (n || !j ? n + ' menit' : ''); }
+function sopRefPilih(info, pakai) {
+  call('sopDaftar', { nama: info.nama || '' }).then(d => {
+    const m = modal({ title: 'Isi dari referensi SOP', size: 'lg', body: `<div class="row mb" style="gap:6px;flex-wrap:wrap"><select id="sr-k" class="grow">${opt(d.rows.map(x => ({ v: x.key, l: x.jenis + ' — ' + x.key.replace(/-/g, ' ').toLowerCase() })), d.tebak || '', '— pilih jenis alat —')}</select></div>
+      <div id="sr-pv" class="card" style="background:#f8fafc;max-height:55vh;overflow:auto"><p class="small muted">Pilih jenis alat untuk melihat templat SOP.</p></div>`,
+      footer: `<button class="btn" data-x>Batal</button><button class="btn primary" id="sr-ok">${ic('check')} Gunakan templat</button>` });
+    let teks = '';
+    const lihat = () => { const k = $('#sr-k', m.el).value; teks = ''; if (!k) return; $('#sr-pv', m.el).innerHTML = '<div class="spinner" style="margin:10px auto"></div>';
+      call('sopRef', Object.assign({ key: k }, info)).then(r => { teks = r.teks; $('#sr-pv', m.el).innerHTML = langkahSop(r.teks); icons(); }).catch(fail); };
+    $('#sr-k', m.el).onchange = lihat; if (d.tebak) lihat();
+    $('#sr-ok', m.el).onclick = () => { if (!teks) return toast('Pilih templat terlebih dahulu.', 'err'); m.close(); pakai(teks); };
+  }).catch(fail);
+}
+function katalogModal(jenis, after) {
+  const A = jenis === 'alat';
+  const m = modal({ title: A ? 'Katalog alat laboratorium & referensi SOP' : 'Katalog bahan laboratorium', size: 'xl', sticky: true, body: '<div id="kt-isi"><div class="spinner" style="margin:24px auto"></div></div>', footer: false, onClose: () => { if (berubah && after) after(); } });
+  let D = null, berubah = false;
+  const pilih = new Set();
+  const muat = () => (A ? Promise.resolve() : sdsDaftar().catch(() => null)).then(() => call('katalogLab', {})).then(d => { D = d; gambar(); }).catch(e => { $('#kt-isi', m.el).innerHTML = alertBox('error', e.message); icons(); });
+  const gambar = () => {
+    const L = A ? D.alat : D.bahan, nAda = L.filter(x => x.ada).length;
+    $('#kt-isi', m.el).innerHTML = `<p class="small">Sumber: ${esc(D.sumber)}. ${A ? 'Centang alat yang akan dimasukkan ke <b>Alat & Instrumen</b>; SOP otomatis diisi dari templat sesuai jenis alat dan dapat disunting kemudian.' : 'Centang bahan yang akan dimasukkan ke <b>Bahan & stok</b>; referensi SDS/MSDS, kategori penanganan (umum/khusus), dan B3 otomatis terisi.'} <span class="muted">${L.length} ${A ? 'alat' : 'bahan'} · ${nAda} sudah ada di daftar.</span></p>
+      <div class="row mb" style="gap:6px;flex-wrap:wrap"><div class="search">${ic('search')}<input id="kt-q" placeholder="Cari…"></div>
+        ${A ? `<select id="kt-p" style="width:auto">${opt([{ v: '1', l: 'Kategori 1' }, { v: '2', l: 'Kategori 2' }, { v: '3', l: 'Kategori 3' }], '', 'Semua kategori PLP')}</select>` : `<select id="kt-p" style="width:auto">${opt([{ v: 'UMUM', l: 'Bahan umum' }, { v: 'KHUSUS', l: 'Bahan khusus' }], '', 'Umum & khusus')}</select>`}
+        <label class="check small"><input type="checkbox" id="kt-sa" checked> Sembunyikan yang sudah ada</label><span class="grow"></span>
+        <button type="button" class="btn sm" id="kt-all">${ic('check-check')} Centang semua yang tampil</button><button type="button" class="btn sm ghost" id="kt-none">Kosongkan</button></div>
+      <div class="tbl-wrap" style="max-height:52vh"><table class="tbl"><thead><tr><th></th>${A ? '<th>Nama alat</th><th>Spesifikasi / merek</th><th class="num">Jumlah</th><th>Kat.</th><th>Templat SOP</th>' : '<th>Nama bahan</th><th>Spesifikasi</th><th>Kemasan</th><th class="num">Jumlah</th><th>Penanganan</th><th>SDS/MSDS</th>'}<th>Status</th></tr></thead><tbody id="kt-tb"></tbody></table></div>
+      <div class="card mt" style="background:#f8fafc"><div class="grid ${A ? 'g3' : 'g2'}">${fld(A ? 'Lokasi (opsional)' : 'Lokasi penyimpanan (opsional)', inp('lokasi', '', { attr: 'id="kt-lok"', ph: A ? 'mis. Laboratorium PPHH — Ruang Sifat Fisik' : 'mis. Lemari bahan kimia B3' }))}
+        ${A ? `<div><label class="check small mt2"><input type="checkbox" id="kt-sop" checked> Isi SOP dari templat</label><label class="check small"><input type="checkbox" id="kt-u1"> Alat kategori 1 dicatat sesuai jumlah unit di daftar</label><label class="check small"><input type="checkbox" id="kt-l1"> Tampilkan alat kategori 1 di layar informasi</label></div>
+          <div class="xs muted">Bawaan: alat kategori 1 (alat gelas & umum) dicatat sebagai <b>1 kelompok alat</b> dengan jumlah fisik di kolom spesifikasi, agar tidak terbentuk ratusan unit/QR. Alat kategori 2 & 3 dicatat sesuai jumlah unit.</div>`
+          : `<div><label class="check small mt2"><input type="checkbox" id="kt-stok" checked> Isi stok awal sesuai jumlah di daftar</label><div class="xs muted">Stok awal dicatat sebagai mutasi masuk "Stok awal (katalog bahan)".</div></div>`}</div>
+        <div class="row mt" style="gap:6px;justify-content:flex-end">${A ? `<button type="button" class="btn" id="kt-sp" title="Pasang templat SOP pada alat yang sudah ada (yang dicentang)">${ic('book-marked')} Pasang SOP ke alat yang sudah ada</button>` : ''}<button type="button" class="btn primary" id="kt-ok">${ic('plus')} Tambahkan yang dicentang (<span id="kt-n">0</span>)</button></div></div>`;
+    icons();
+    const tb = $('#kt-tb', m.el);
+    const baris = x => A ? `<tr class="${x.ada ? 'muted' : ''}"><td><input type="checkbox" class="kt-c" value="${esc(x.ref)}" ${pilih.has(x.ref) ? 'checked' : ''}></td><td><b>${esc(x.namaDasar)}</b>${x.noInv ? `<div class="xs muted">No. inv. ${esc(x.noInv)}</div>` : ''}</td><td class="small">${esc(x.merek || '-')}</td><td class="num">${x.jumlah}</td><td><span class="badge ${x.kategoriPlp === '3' ? 'bad' : x.kategoriPlp === '2' ? 'warn' : ''}">K${x.kategoriPlp}</span></td>
+        <td><button type="button" class="btn xs ghost" data-sv="${esc(x.ref)}">${ic('book-open')} ${esc(x.jenis)}</button></td><td class="small">${x.ada ? `<span class="badge ok">sudah ada</span> <span class="mono xs">${esc(x.ada.kode)}</span>${x.ada.adaSop ? '' : '<div class="xs" style="color:#b45309">SOP kosong</div>'}` : '<span class="xs muted">belum</span>'}</td></tr>`
+      : `<tr class="${x.ada ? 'muted' : ''}"><td><input type="checkbox" class="kt-c" value="${esc(x.ref)}" ${pilih.has(x.ref) ? 'checked' : ''} ${x.ada ? 'disabled' : ''}></td><td><b>${esc(x.nama)}</b>${x.merek ? `<div class="xs muted">${esc(x.merek)}</div>` : ''}</td><td class="small">${esc(x.spesifikasi || '-')}</td><td class="small">${esc(x.satuan)}</td><td class="num">${x.jumlah}</td><td><span class="badge ${x.penanganan === 'KHUSUS' ? 'warn' : ''}">${x.penanganan === 'KHUSUS' ? 'Khusus' : 'Umum'}</span></td>
+        <td>${x.sds ? `<button type="button" class="btn xs ghost" data-sds="${esc(x.sds.kode)}" title="Lihat SDS">${sdsPiktoHtml(x.sds, 16)} ${esc(x.sds.nama)}</button>` : '<span class="xs muted">— tidak perlu</span>'}</td><td class="small">${x.ada ? `<span class="badge ok">sudah ada</span> <span class="mono xs">${esc(x.ada.kode)}</span>` : '<span class="xs muted">belum</span>'}</td></tr>`;
+    const saring = () => { const q = $('#kt-q', m.el).value.toLowerCase(), pf = $('#kt-p', m.el).value, sa = $('#kt-sa', m.el).checked;
+      return L.filter(x => (!sa || !x.ada) && (!pf || (A ? x.kategoriPlp === pf : x.penanganan === pf)) && (!q || ((A ? x.nama + ' ' + x.jenis : x.nama + ' ' + x.spesifikasi + ' ' + (x.sds ? x.sds.nama : '')) + ' ' + (x.merek || '')).toLowerCase().indexOf(q) >= 0)); };
+    const isi = () => { const F = saring();
+      tb.innerHTML = F.map(baris).join('') || `<tr><td colspan="8">${emptyBox('Tidak ada yang cocok.')}</td></tr>`; icons();
+      $$('.kt-c', tb).forEach(c => c.onchange = () => { c.checked ? pilih.add(c.value) : pilih.delete(c.value); $('#kt-n', m.el).textContent = pilih.size; });
+      $$('[data-sv]', tb).forEach(b => b.onclick = () => { const x = D.alat.find(y => y.ref === b.dataset.sv); sopPratinjau(x); });
+      $$('[data-sds]', tb).forEach(b => b.onclick = () => sdsDetail(b.dataset.sds));
+      $('#kt-n', m.el).textContent = pilih.size; };
+    ['#kt-q', '#kt-p', '#kt-sa'].forEach(q => $(q, m.el).addEventListener(q === '#kt-q' ? 'input' : 'change', isi));
+    $('#kt-all', m.el).onclick = () => { saring().filter(x => A || !x.ada).forEach(x => pilih.add(x.ref)); isi(); };
+    $('#kt-none', m.el).onclick = () => { pilih.clear(); isi(); };
+    $('#kt-ok', m.el).onclick = () => {
+      const refs = [...pilih].filter(r => { const x = L.find(y => y.ref === r); return x && !x.ada; });
+      if (!refs.length) return toast(A ? 'Centang alat yang belum ada di daftar.' : 'Centang bahan yang belum ada di daftar.', 'err');
+      const b = $('#kt-ok', m.el); b.disabled = true;
+      (A ? call('katalogAlatTambah', { refs, lokasi: $('#kt-lok', m.el).value, sop: $('#kt-sop', m.el).checked ? 'YA' : 'TIDAK', unitK1: $('#kt-u1', m.el).checked ? 'SESUAI' : '', layarK1: $('#kt-l1', m.el).checked ? 'YA' : '' })
+        : call('katalogBahanTambah', { refs, lokasi: $('#kt-lok', m.el).value, stok: $('#kt-stok', m.el).checked ? 'YA' : 'TIDAK' }))
+        .then(r => { berubah = true; pilih.clear(); toast(r.ditambah.length + (A ? ' alat' : ' bahan') + ' ditambahkan' + (r.dilewati.length ? '; ' + r.dilewati.length + ' dilewati karena sudah ada' : '') + '.', 'ok'); return muat(); })
+        .catch(fail).finally(() => { b.disabled = false; });
+    };
+    if ($('#kt-sp', m.el)) $('#kt-sp', m.el).onclick = () => {
+      const ids = [...pilih].map(r => D.alat.find(y => y.ref === r)).filter(x => x && x.ada).map(x => x.ada.id);
+      if (!ids.length) return toast('Centang alat berstatus "sudah ada" (matikan "Sembunyikan yang sudah ada").', 'err');
+      const adaIsi = D.alat.filter(x => x.ada && ids.indexOf(x.ada.id) >= 0 && x.ada.adaSop).length;
+      (adaIsi ? confirmBox(adaIsi + ' alat terpilih sudah memiliki SOP. Timpa SOP tersebut dengan templat? Pilih "Batal" untuk hanya mengisi alat yang SOP-nya kosong.', 'Timpa') : Promise.resolve(false))
+        .then(timpa => call('katalogSopPasang', { ids, timpa: timpa ? 'YA' : '' })).then(r => { berubah = true; toast('SOP dipasang pada ' + r.jumlah + ' alat.', 'ok'); return muat(); }).catch(fail);
+    };
+    isi();
+  };
+  muat();
+}
+function sopPratinjau(x) {
+  const m = modal({ title: 'Templat SOP — ' + x.nama, size: 'lg', body: '<div id="sp-i"><div class="spinner" style="margin:16px auto"></div></div>' });
+  call('sopRef', { key: x.sop, nama: x.nama, merek: x.merek, kategoriPlp: x.kategoriPlp }).then(r => { $('#sp-i', m.el).innerHTML = langkahSop(r.teks); icons(); }).catch(e => { $('#sp-i', m.el).innerHTML = alertBox('error', e.message); icons(); });
+}
+function kodePribadiKartu(grid) {
+  if (!grid) return;
+  grid.insertAdjacentHTML('beforeend', '<div class="card" id="kp-card"><h3>' + ic('key-round') + ' Kode pribadi check-in alat</h3><div id="kp-i" class="small muted">Memuat…</div></div>'); icons();
+  const box = $('#kp-i');
+  const gambar = d => {
+    if (!d.boleh) { box.innerHTML = `<p class="small">Kode pribadi memungkinkan check-in dan check-out alat cukup dengan memasukkan kode di halaman QR alat, tanpa mengisi formulir — durasi pemakaian tetap tercatat. Fitur ini otomatis aktif untuk laboran; pengguna lain (mis. dosen, kepala lab) dapat diaktifkan oleh pengelola.</p><p class="small muted">Belum diaktifkan untuk akun Anda.</p>`; return; }
+    box.innerHTML = `<p class="small">Status: ${d.aktif ? '<span class="badge ok">kode sudah diatur</span>' : '<span class="badge warn">belum ada kode</span>'}. Di halaman QR alat, buka <b>Check-in / check-out cepat dengan kode pribadi</b>, masukkan kode saat mulai dan sekali lagi saat selesai. Bila tidak check-out, pemakaian tercatat berakhir ${d.jamMaks} jam setelah check-in.</p>
+      <form id="kp-f"><div class="grid g3">${fld(d.aktif ? 'Kode baru' : 'Kode (4–8 angka)', inp('kode', '', { type: 'password', req: 1, attr: 'inputmode="numeric" maxlength="8" autocomplete="new-password"' }))}${fld('Ulangi kode', inp('ulang', '', { type: 'password', req: 1, attr: 'inputmode="numeric" maxlength="8" autocomplete="new-password"' }))}${fld('Password akun', inp('password', '', { type: 'password', req: 1, attr: 'autocomplete="current-password"' }))}</div>
+      <div class="row" style="gap:6px"><button class="btn primary">${ic('save')} ${d.aktif ? 'Ganti kode' : 'Simpan kode'}</button>${d.aktif ? `<button type="button" class="btn ghost danger" id="kp-h">${ic('trash-2')} Hapus kode</button>` : ''}</div>
+      <p class="xs muted mt">Kode bersifat pribadi — jangan dibagikan. Hindari angka sama/berurutan (mis. 1111, 1234).</p></form>`;
+    icons();
+    $('#kp-f').onsubmit = e => { e.preventDefault(); const f = formData(e.target); if (f.kode !== f.ulang) return toast('Ulangan kode tidak sama.', 'err');
+      call('kodeCepatAtur', { kode: f.kode, password: f.password }).then(() => { toast('Kode pribadi tersimpan.', 'ok'); muat(); }).catch(fail); };
+    if ($('#kp-h')) $('#kp-h').onclick = () => confirmBox('Hapus kode pribadi Anda?', 'Hapus', true).then(y => y && call('kodeCepatHapus', {}).then(() => { toast('Kode dihapus.', 'ok'); muat(); }).catch(fail));
+  };
+  const muat = () => call('kodeCepatSaya', {}).then(gambar).catch(e => { box.textContent = e.message; });
+  muat();
+}
+function kodePribadiAdmin() {
+  const m = modal({ title: 'Kode pribadi check-in alat', size: 'lg', body: '<div id="kpa-i"><div class="spinner" style="margin:16px auto"></div></div>' });
+  const muat = () => call('kodeCepatDaftar', {}).then(L => {
+    L.sort((a, b) => (b.boleh - a.boleh) || a.nama.localeCompare(b.nama));
+    $('#kpa-i', m.el).innerHTML = `<p class="small">Pengguna dengan kode pribadi dapat check-in/check-out alat cukup dengan memasukkan kodenya di halaman QR alat. <b>Laboran</b> otomatis diizinkan; aktifkan untuk pengguna lain (mis. dosen tertentu, kepala lab) di bawah ini. Setiap pengguna mengatur kodenya sendiri di menu <b>Profil Saya</b>.</p>
+      <div class="search mb">${ic('search')}<input id="kpa-q" placeholder="Cari nama/username…"></div>
+      <div class="tbl-wrap" style="max-height:55vh"><table class="tbl" id="kpa-t"><thead><tr><th>Nama</th><th>Peran</th><th>Izin</th><th>Kode</th><th></th></tr></thead><tbody>${L.map(u => `<tr><td><b>${esc(u.nama)}</b><div class="xs muted">${esc(u.username)}</div></td><td class="small">${esc(ROLE_LABEL[u.role] || u.role)}${u.laboran ? ' · laboran' : ''}${u.kepala ? ' · kepala lab' : ''}</td>
+        <td>${u.laboran ? '<span class="badge ok">otomatis (laboran)</span>' : `<label class="check small"><input type="checkbox" data-kpi="${esc(u.id)}" ${u.izin ? 'checked' : ''}> diizinkan</label>`}</td><td>${u.aktif ? '<span class="badge ok">sudah diatur</span>' : '<span class="xs muted">belum</span>'}</td>
+        <td>${u.aktif ? `<button class="btn xs ghost danger" data-kpr="${esc(u.id)}" title="Hapus kode (pengguna perlu mengatur ulang)">${ic('rotate-ccw')} Reset</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    icons(); tableSearch($('#kpa-q', m.el), $('#kpa-t', m.el));
+    $$('[data-kpi]', m.el).forEach(c => c.onchange = () => call('kodeCepatIzin', { userId: c.dataset.kpi, izin: c.checked ? 'YA' : 'TIDAK' }).then(() => { toast(c.checked ? 'Kode pribadi diizinkan.' : 'Izin dicabut; kode pengguna dihapus.', 'ok'); muat(); }).catch(e => { c.checked = !c.checked; fail(e); }));
+    $$('[data-kpr]', m.el).forEach(b => b.onclick = () => confirmBox('Hapus kode pribadi pengguna ini? Pengguna perlu mengatur kode baru di Profil Saya.', 'Reset', true).then(y => y && call('kodeCepatIzin', { userId: b.dataset.kpr, reset: 'YA' }).then(() => { toast('Kode direset.', 'ok'); muat(); }).catch(fail)));
+  }).catch(e => { $('#kpa-i', m.el).innerHTML = alertBox('error', e.message); icons(); });
+  muat();
+}
 
 async function alatForm(a) {
   a = a || { jumlah: 1, kondisi: 'Baik', status: 'AKTIF' };
@@ -2359,6 +2545,7 @@ async function alatForm(a) {
         <p class="xs muted af-dsn ${a.kepemilikan === 'DOSEN' ? '' : 'hidden'}" style="margin:0">Alat milik dosen tidak tampil bagi publik maupun pengguna lain. Pengguna dapat memakainya setelah <b>ditambahkan pengelola</b> (detail alat → tab Akses) atau <b>memasukkan kode akses alat</b> yang Anda berikan. Kode dibuat otomatis setelah disimpan.</p></div>
       <div class="grid g2">${fld('Deskripsi', ta('deskripsi', a.deskripsi))}${fld('Spesifikasi', ta('spesifikasi', a.spesifikasi))}</div>
       ${fld('SOP penggunaan (satu langkah per baris)', ta('sop', a.sop, { attr: 'style="min-height:140px" placeholder="# Persiapan&#10;Periksa kebersihan ruang alat&#10;# Pengoperasian&#10;Nyalakan alat&#10;- tunggu indikator siap&#10;! Jangan membuka pintu saat beroperasi"' }), { hint: SOP_SINTAKS + ' SOP umum semua unit. Foto, SOP PDF, dan data tiap unit (merek, model, foto, SOP khusus) diatur dari detail alat setelah disimpan.' })}
+      <div class="row mb" style="gap:6px;margin-top:-6px"><button type="button" class="btn sm" id="af-sopref">${ic('library')} Isi dari referensi SOP</button><span class="xs muted">Templat SOP per jenis alat (oven, mikroskop, UTM, alat gelas, dll.) — dapat disunting setelah diisi.</span></div>
       <div class="card mb" id="af-sop" style="background:#f8fafc"><span class="xs muted">Memuat dokumen SOP…</span></div>
       ${fld('Pengembalian alat', `<select name="wajibKembali">${opt([{ v: 'TIDAK', l: 'Tidak perlu dikembalikan (mis. oven, UTM — alat tetap di tempat)' }, { v: 'YA', l: 'Wajib dikembalikan ke pengelola setelah dipakai' }], a.wajibKembali || 'TIDAK')}</select>`, { hint: 'Untuk alat yang dibawa/dipinjam (kaliper, cawan petri, dll.). Selama belum diterima pengelola, pengguna (atau kelompoknya) tidak dapat mengajukan surat bebas lab.' })}
       ${fld('Kategori peralatan laboratorium (Standar PLP)', `<select name="kategoriPlp" id="af-plp">${opt([{ v: '', l: '— belum dikategorikan —' }].concat(['1', '2', '3'].map(k => ({ v: k, l: KAT_PLP[k].nama + ' — ' + KAT_PLP[k].ringkas }))), a.kategoriPlp || '')}</select><div class="xs muted mt" id="af-plpk">${a.kategoriPlp ? esc(KAT_PLP[a.kategoriPlp].uraian) : 'Kategori 1: sederhana · Kategori 2: perlu pelatihan · Kategori 3: canggih, perlu pelatihan khusus.'}</div>`)}
@@ -2378,6 +2565,7 @@ async function alatForm(a) {
   });
   lokasiFldBind(m.el);
   kodeOtomatis(m.el, 'alat', !a.id); alatSopBlok(m.el, a);
+  $('#af-sopref', m.el).onclick = () => { const f = $('#af', m.el), nl = n => { const e = $('[name=' + n + ']', f); return e ? e.value : ''; }; sopRefPilih({ nama: nl('nama'), merek: nl('merek'), kategoriPlp: nl('kategoriPlp'), lokasi: nl('lokasi') }, teks => { const t = $('[name=sop]', f); if (t.value.trim()) return confirmBox('Ganti isi SOP yang sudah ada dengan templat?', 'Ganti').then(y => { if (y) t.value = teks; }); t.value = teks; }); };
   if ($('#af-plp', m.el)) $('#af-plp', m.el).onchange = e => { $('#af-plpk', m.el).textContent = e.target.value ? KAT_PLP[e.target.value].uraian : 'Kategori 1: sederhana · Kategori 2: perlu pelatihan · Kategori 3: canggih, perlu pelatihan khusus.'; };
   const blT = () => { const e = $('#af-blj', m.el); if (e) e.style.display = $('#af-bl', m.el).value === 'YA' ? '' : 'none'; }; if ($('#af-bl', m.el)) { $('#af-bl', m.el).addEventListener('change', blT); $('#af-bl', m.el).addEventListener('input', blT); blT(); }
   const kpJenis = () => ((S.init.kepemilikanOpsi || []).find(o => o.id === $('#af-kp', m.el).value) || {}).jenis;
@@ -3216,6 +3404,7 @@ VIEWS.pengguna = async v => {
     ${list.map(u => `<tr data-role="${u.role}"><td><div class="row" style="gap:8px"><div class="avatar">${esc(initials(u.nama))}</div><div><div class="b">${esc(u.nama)}</div><div class="xs muted">${esc(u.email || '')}</div></div></div></td><td>${esc(u.username)}</td><td>${esc(ROLE_LABEL[u.role])}${u.kepalaLab ? ' <span class="badge violet">Kepala Lab</span>' : ''}${u.laboran ? ' <span class="badge info">Laboran</span>' : ''}</td><td class="small">${esc(u.prodi || '-')}</td>
       <td>${badge(u.status)}${u.mustChange ? ' <span class="badge warn">ganti pw</span>' : ''}</td><td class="small">${u.lastLogin ? tglJam(u.lastLogin) : '-'}</td>
       ${adm ? `<td class="nowrap"><button class="btn sm" data-ed="${esc(u.id)}">Edit</button> <button class="btn sm" data-rs="${esc(u.id)}" title="Reset password">${ic('key-round')}</button> ${u.id !== S.user.id ? `<button class="btn sm danger" data-udel="${esc(u.id)}" title="Hapus">${ic('trash-2')}</button>` : ''}</td>` : ''}</tr>`).join('')}</tbody></table></div></div>`;
+  if (isStaff()) $('.page-h .row', v).insertAdjacentHTML('beforeend', `<button class="btn" id="us-kc">${ic('key-round')} Kode pribadi</button>`), $('#us-kc', v).onclick = kodePribadiAdmin;
   tableSearch($('#us-q'), $('#us-tbl'));
   $('#us-r').onchange = e => $$('#us-tbl tbody tr').forEach(tr => tr.style.display = !e.target.value || tr.dataset.role === e.target.value ? '' : 'none');
   if (!adm) return;
@@ -3320,6 +3509,7 @@ VIEWS.profil = async v => {
     <div class="grid g2"><div class="card"><h3>Data diri</h3><form id="pf">${fld('Nama lengkap', inp('nama', u.nama, { req: 1 }), { req: 1 })}${fld('Email', inp('email', u.email, { type: 'email' }), { hint: 'Untuk menerima notifikasi status pengajuan.' })}
       <div class="grid g3">${fld('Program studi / unit', inp('prodi', u.prodi))}${fld('Fakultas', inp('fakultas', u.fakultas))}${fld('No. HP / WhatsApp', inp('hp', u.hp, { type: 'tel', req: 1, ph: '08xxxxxxxxxx' }), { req: 1 })}</div><button class="btn primary">Simpan</button></form></div>
     <div class="card"><h3>Ganti password</h3><form id="pw">${fld('Password saat ini', inp('lama', '', { type: 'password', req: 1 }))}${fld('Password baru', inp('baru', '', { type: 'password', req: 1, attr: 'minlength="8"' }), { hint: 'Min. 8 karakter, huruf + angka.' })}${fld('Ulangi', inp('ulang', '', { type: 'password', req: 1 }))}<button class="btn primary">Ganti password</button></form></div></div>`;
+  kodePribadiKartu(v.querySelector('.grid.g2'));
   $('#pf').onsubmit = e => { e.preventDefault(); call('profilSimpan', formData(e.target)).then(r => { S.user = Object.assign({}, S.user, r); toast('Profil tersimpan.', 'ok'); }).catch(fail); };
   $('#pw').onsubmit = e => { e.preventDefault(); const d = formData(e.target); if (d.baru !== d.ulang) return toast('Ulangan password tidak sama.', 'err'); call('gantiPassword', d).then(() => { toast('Password diganti.', 'ok'); e.target.reset(); }).catch(fail); };
 };
@@ -3345,6 +3535,7 @@ const GUIDE = {
       <li><b>Tarif & kebijakan biaya</b> (di Tampilan Website): pilih untuk tarif layanan dan tarif alat — tampilkan semua, hanya internal, hanya eksternal, atau sembunyikan — serta tampil/sembunyikan tabel kebijakan biaya, lengkap dengan pesan pengganti. Tarif satu layanan/alat juga dapat disembunyikan dari form Edit-nya. Pengelola selalu melihat semua tarif.</li>
       <li><b>Tampilan Website</b>: nama aplikasi, logo, favicon, isi beranda, kotak informasi (jam layanan, kontak), <b>tautan penting</b>, dan informasi <b>layanan satu pintu melalui UKK</b> beserta alamatnya.</li>
       <li><b>Alat & Instrumen → Tambah alat</b>: isi kode (dipakai pada QR), <b>jumlah unit</b>, kondisi, lokasi, spesifikasi, dan SOP. Setelah disimpan, unggah <b>foto alat</b> dan SOP PDF dari detail alat.</li>
+      <li><b>Katalog alat & SOP</b> (Alat & Instrumen → <i>Katalog alat & SOP</i>): daftar 122 peralatan dari Daftar Peralatan Lab. PPHH (kategori 1, 2, 3) lengkap dengan spesifikasi, jumlah, nomor inventaris, dan templat SOP per jenis alat. Centang alat lalu <b>Tambahkan yang dicentang</b>: alat masuk ke daftar dengan kategori PLP dan SOP terisi (dapat disunting). Alat kategori 1 bawaannya dicatat sebagai 1 kelompok alat (jumlah fisik di spesifikasi) dan tidak ditayangkan di layar informasi — ubah lewat pilihan di bawah tabel. Tombol <b>Pasang SOP ke alat yang sudah ada</b> mengisi SOP alat yang sudah terdaftar. Di form alat, <b>Isi dari referensi SOP</b> menampilkan templat yang ditebak dari nama alat.</li>
       <li><b>Layanan Lab</b>: beri nama yang sama persis dengan nama layanan di aplikasi UKK, lalu centang alat yang digunakan. Isi <b>Parameter hasil</b> (mis. <code>Kadar air | ASTM D4442 | %</code>) agar tabel hasil pada surat keterangan terisi otomatis.</li>
       <li><b>Kebijakan Biaya</b>: atur siapa yang tidak dipungut biaya (lihat bagian E).</li>
       <li><b>QR Code Alat</b>: cetak label (per alat atau per unit) dan tempelkan pada alat.</li>
@@ -3401,6 +3592,7 @@ const GUIDE = {
       <li><b>Layar informasi</b>: di pengaturan layar, bagian <i>Alat yang ditayangkan</i>, centang kategori yang ingin ditayangkan (mis. hanya Kategori 2 dan 3). Penyaring ini bekerja bersama pilihan per alat: alat tampil bila dicentang <b>dan</b> kategorinya dipilih.</li>
       <li><b>Kategori bahan berdasarkan penanganan</b>: pada Stok Bahan pilih <b>Bahan umum</b> (tanpa perlakuan khusus) atau <b>Bahan khusus</b> (perlu perlakuan khusus dalam penyimpanan, penggunaan, dan pembuangan, mis. B3).</li>
       <li><b>Referensi SDS/MSDS</b>: menu <i>Referensi SDS/MSDS</i> berisi pustaka lembar data keselamatan 16 bagian (GHS) untuk bahan kimia laboratorium umum — piktogram GHS, kata sinyal, pernyataan H dan P, diamond NFPA, P3K, pemadaman, tumpahan, penyimpanan, APD dan NAB, sifat fisika-kimia, toksikologi, pembuangan, dan nomor UN. Pada form bahan, ketik nama atau nomor CAS di <i>Referensi SDS/MSDS</i>; status B3, kategori bahaya, dan kategori penanganan terisi otomatis. Tombol <b>SDS</b> pada daftar stok membuka rinciannya.</li>
+      <li><b>Katalog bahan</b> (Bahan & stok → <i>Katalog bahan</i>): 78 bahan dari Daftar Bahan Lab. PPHH (umum & khusus) yang sudah tertaut ke SDS/MSDS pustaka SIMLAB. Centang lalu tambahkan: kode, kategori, kemasan, stok awal, penanganan (umum/khusus), status B3, dan kategori bahaya terisi otomatis. Saat menambah bahan manual, SIMLAB menyarankan SDS walau ejaan nama berbeda (mis. <i>Aceton</i>, <i>Amoniak</i>, <i>Chloroform</i>, <i>Fero sulfat</i>).</li>
       <li>Pengelola dapat <b>menyesuaikan</b> SDS bawaan (mis. mengikuti SDS pemasok), <b>menambah SDS baru</b> untuk bahan yang belum ada, menyembunyikan yang tidak dipakai, mencetak SDS (PDF), dan mencetak <b>label botol</b> GHS. SDS dari pemasok tetap dapat diunggah sebagai berkas PDF pada data bahan dan menjadi acuan utama bila berbeda.</li></ul>
     <h3>A3i. Dana UKK untuk kegiatan tahun sebelumnya</h3>
     <ul><li>Setoran UKK yang <b>diterima tahun ini tetapi berasal dari layanan/kegiatan tahun sebelumnya</b> (mis. sebelum SIMLAB dipakai) jangan dibiarkan tercatat sebagai pendapatan tahun ini.</li>
@@ -3473,6 +3665,12 @@ const GUIDE = {
       <li>Setiap catatan logbook menampilkan <b>alat yang dipakai</b> mahasiswa pada hari itu (unit dan jam), karena pemakaian alat dicatat langsung dari logbook atau dari QR alat saat logbook berjalan. Rinciannya juga masuk ke <b>Log Penggunaan Alat</b>.</li>
       <li>Riwayat penelitian <b>hanya dapat dilihat mahasiswa itu dan dosen pembimbingnya</b>. Dosen lain dan mahasiswa lain tidak dapat melihatnya. Admin selalu dapat memantau; pengelola lain dapat diberi akses melalui <i>Logbook Praktikum → QR code & pengaturan → Logbook penelitian</i> (tanpa dapat memberi catatan).</li>
       <li><b>Ukuran maksimal foto</b> (300 KB – 5 MB) diatur di tempat yang sama dan berlaku untuk logbook praktikum dan penelitian. Foto yang lebih besar otomatis diperkecil di ponsel/komputer pengguna sebelum diunggah (mis. 3 MB → ±1 MB). Semua foto dapat diklik untuk dibuka dalam penampil foto, lalu digeser dengan tombol panah, panah keyboard, atau usapan jari.</li></ul>
+    <h3>A10. Kode pribadi check-in / check-out alat</h3>
+    <p>Untuk laboran dan pengguna tetap (mis. dosen tertentu, kepala lab) yang sering memakai alat: cukup masukkan <b>kode pribadi</b> di halaman QR alat saat mulai (check-in) dan sekali lagi saat selesai (check-out) — tanpa formulir, durasi pemakaian tercatat otomatis.</p>
+    <ul><li><b>Laboran</b> otomatis diizinkan. Untuk pengguna lain: Pengguna → <b>Kode pribadi</b> → centang <i>diizinkan</i> (hanya admin, pengelola, atau Kepala Lab). Mencabut izin juga menghapus kodenya.</li>
+      <li>Setiap pengguna mengatur kodenya sendiri di <b>Profil Saya → Kode pribadi check-in alat</b> (4–8 angka, bukan angka sama/berurutan, dikonfirmasi dengan password akun). Kode disimpan terenkripsi (hash) dan tidak boleh sama dengan kode orang lain.</li>
+      <li>Di halaman QR alat, buka <b>Check-in / check-out cepat dengan kode pribadi</b>, pilih kategori bila perlu (diingat di perangkat), lalu masukkan kode. Alat berparameter (mis. oven → suhu) meminta nilai parameter saat check-in.</li>
+      <li>Pemakaian tercatat di Riwayat penggunaan dengan sumber <i>Kode pribadi</i>. Bila lupa check-out, pemakaian berakhir otomatis 8 jam setelah check-in (pengaturan <i>kodeCepatJam</i>). Percobaan kode salah berulang dibatasi sementara.</li></ul>
     <h3>A8. Bank Materi & pratinjau dokumen</h3>
     <p>Menu <b>Bank Materi</b> menyimpan semua jenis materi: penuntun praktikum, penuntun pelatihan, modul workshop, bahan ajar, slide, lembar kerja, atau tautan video. Unggah <b>PDF atau gambar</b> (sesuai batas unggah), atau tempel tautan Google Drive/Docs/Slides/YouTube untuk berkas besar. Tombol <b>Lihat</b> membuka materi di dalam sistem (dapat diperbesar/diperkecil dan diunduh) tanpa membuka tab baru.</p>
     <ul><li>Pada setiap sesi (tab <i>Sesi & aktivitas</i> → <b>Materi & penuntun → Tambah / atur</b>) pilih materi dari bank atau unggah materi sendiri, beri <b>judul</b> dan <b>jenis</b> materinya.</li>
@@ -3631,6 +3829,7 @@ const GUIDE = {
     <p><b>Agenda seminar/ujian</b>: dosen juga dapat membuat agenda di menu <b>Agenda Laboratorium</b> (mis. seminar proposal mahasiswa bimbingan), menampilkan QR daftar hadir layar penuh, mengisi berita acara (masukan penguji, keputusan), lalu mengirim PDF ke peserta.</p>
     <p><b>Simpan unggahan di Google Drive Anda</b>: halaman program → <b>Penyimpanan Drive</b> → <i>Pindahkan ke Drive saya</i>. Ikuti 5 langkah pemasangan penerima (tempel kode di script.google.com dengan akun Anda, jalankan <i>izinkan</i>, terapkan sebagai Aplikasi web, tempel URL /exec), pilih waktu pemindahan (disarankan <i>setelah diperiksa</i>), lalu <b>Uji & simpan</b>. Berkas pindah ke Drive Anda dan terhapus dari Drive lab; tetap dapat dinilai dari SIMLAB.</p>
     <p>Buka program → tab <b>Tugas</b> → <b>Tugas baru</b> (atau <b>Tambah</b> pada bagian Tugas di kartu sesi). Tentukan individu/kelompok, PDF dan/atau link video, tenggat, dan rubrik dari <b>Bank Rubrik</b> (satu tugas dapat memakai beberapa rubrik dengan bobot berbeda, termasuk rubrik khusus yang dibuat saat itu). Nilai melalui <b>Nilai → Mulai menilai</b>: tandai dokumen (sorot/catatan), tonton video dengan catatan bertanda waktu, isi matriks rubrik untuk tim dan tiap anggota, nonaktifkan anggota yang tidak berkontribusi, beri umpan balik kelompok/individu, lalu <b>Selesai dinilai ›</b>. Klik <b>Umumkan nilai</b> agar peserta melihat nilai dan koreksi, dan <b>Nilai ke Sikola</b> untuk mengekspor CSV ke Moodle. Folder Google Drive tujuan berkas diatur lewat <b>Penyimpanan berkas</b>.</p>
+    <h3>D10. Kode pribadi check-in alat (bila diaktifkan)</h3><p>Bila pengelola mengaktifkan kode pribadi untuk akun Anda, atur kodenya di <b>Profil Saya → Kode pribadi check-in alat</b>. Saat memakai alat, pindai QR alat → <b>Check-in / check-out cepat dengan kode pribadi</b> → masukkan kode saat mulai dan sekali lagi saat selesai. Durasi pemakaian tercatat tanpa mengisi formulir.</p>
     <h3>D0. Mahasiswa bimbingan & logbook penelitian</h3>
     <p>Menu <b>Penelitian → Mahasiswa Bimbingan</b> berisi mahasiswa yang mengajukan penggunaan lab dengan Anda sebagai pembimbing — terdaftar otomatis. Riwayat mereka <b>hanya dapat dilihat oleh Anda</b> (dan mahasiswa itu sendiri).</p>
     <ul><li>Daftar menampilkan siapa yang <b>sedang meneliti hari ini</b> (sejak jam berapa dan di mana), jumlah hari kegiatan, kegiatan selesai, foto, catatan yang belum Anda tinjau, check-in tanpa check-out, dan alat yang sedang/terlambat dipinjam. Saring dengan <i>Sedang meneliti</i> atau <i>Perlu ditinjau</i>.</li>
@@ -3692,6 +3891,7 @@ const GUIDE = {
       <li>Dari daftar alat di logbook, klik <b>Selesai</b> bila selesai lebih awal, <b>Kembalikan</b> untuk alat yang wajib dikembalikan (lalu serahkan kepada laboran), atau batalkan bila salah catat. Saat check-out, pemakaian yang masih berjalan diakhiri otomatis setelah Anda konfirmasi.</li>
       <li><b>Check-out</b> setelah selesai: centang kegiatan yang sudah dikerjakan (boleh menambah kegiatan lain), tulis hasil, kendala, rencana berikutnya, dan unggah <b>foto dokumentasi</b> (maks. 2, kecuali ditambah dosen pembimbing). Foto besar otomatis diperkecil.</li>
       <li>Riwayat dan catatan dari dosen pembimbing tampil di bawahnya. Logbook Anda tidak dapat dilihat mahasiswa lain atau dosen selain pembimbing.</li></ul>
+    <p><b>Tidak perlu mengetik ulang.</b> Saat check-in, pilih kegiatan dari <i>Rencana dari catatan terakhir</i>, <i>Kegiatan yang pernah Anda kerjakan</i>, atau tekan <b>Pakai semua kegiatan</b> hari sebelumnya; lokasi sebelumnya juga dapat diklik. Saat check-out, tekan <b>Susun dari kegiatan yang dicentang</b> untuk mengisi hasil, <b>Isi seperti catatan terakhir</b>, atau klik isian hasil/kendala/rencana sebelumnya. Pada formulir pemakaian alat (QR), tujuan dan jumlah sampel sebelumnya tampil sebagai pilihan, durasi terakhir terpilih otomatis, dan tanda tangan dapat disimpan di perangkat Anda lalu dipakai lagi dengan <b>Pakai tanda tangan terakhir</b>.</p>
     <h3>D2. Meminjam alat untuk dibawa keluar lab</h3>
     <p>Menu <b>Pinjam Alat</b> (atau beranda → Pinjam Alat, atau tombol <i>Pinjam & bawa keluar lab</i> di halaman QR alat): pilih alat, waktu pinjam & rencana kembali, keperluan, lokasi, dan uraian penelitian, centang pernyataan tanggung jawab, lalu kirim. Alat harus tercantum di pengajuan penggunaan lab yang aktif; bila tidak, mintalah <b>kode izin</b> kepada pengelola. Tunjukkan <b>kode peminjaman</b> saat mengambil alat, dan kembalikan tepat waktu — selama alat belum kembali, surat bebas lab tidak dapat diajukan.</p>
     <h3>E. Surat bebas laboratorium</h3>
@@ -3713,7 +3913,7 @@ const GUIDE = {
     <h3>D2. Pemakaian sesekali dengan izin laboran</h3><p>Bila Anda tidak memiliki pengajuan penggunaan lab atau kode praktikum, mintalah izin langsung kepada laboran/pengelola. Setelah memindai QR alat, pilih kategori <b>Lainnya</b>, tekan <b>Periksa izin</b>, centang <b>Izin dari pengelola laboratorium</b>, lalu masukkan <b>kode izin</b> dari laboran. Kode hanya berlaku pada hari itu.</p>
     <h3>D5. Meminjam alat</h3><p>Pindai QR <b>Pinjam alat</b> atau buka beranda → <b>Pinjam Alat</b>. Isi NIM/NIP, nama, HP, alat yang dipinjam, <b>tempat penggunaan</b> (di laboratorium / dibawa keluar / lainnya), waktu pinjam & kembali, keperluan, lokasi, dan uraian kegiatan. Peminjam tanpa pengajuan penggunaan lab memasukkan <b>kode izin</b> yang diberikan pengelola. Simpan <b>kode peminjaman</b> untuk mengecek status atau membatalkan (tab <i>Cek status</i>).</p>
     <h3>D7. Ruang peserta praktikum tanpa login</h3><p>Pindai QR <b>Ruang peserta praktikum</b> atau buka beranda → <b>Ruang Peserta Praktikum</b>, masukkan kode program/sesi dan NIM. Buka sesi untuk membaca instruksi dan materi/penuntun (tombol <b>Baca</b> membuka dokumen di dalam aplikasi), mengerjakan quiz, dan mengumpulkan tugas berupa PDF dan/atau link video (YouTube, berkas video Google Drive yang dapat diakses siapa saja yang memiliki link, atau Vimeo). Nilai dan koreksi tampil di halaman yang sama setelah diumumkan dosen.</p>
-    <h3>D6. Logbook penelitian tanpa login</h3><p>Pindai QR <b>Logbook penelitian</b> (atau QR logbook di lab), masukkan nomor/kode pengajuan dan NIM, lalu check-in, pilih alat yang dipakai melalui <b>Pakai alat</b> (isi pencatatan pemakaian sesuai ketentuan), dan check-out. Alat yang tidak tercantum di pengajuan memerlukan kode izin insidentil dari laboran/pengelola (kecuali pengelola membuka aksesnya) dan ditandai <i>di luar pengajuan</i>. Bila kegiatan check-out otomatis karena jam layanan berakhir, lengkapi catatannya (hasil & foto) sebelum check-in berikutnya.</p>
+    <h3>D6. Logbook penelitian tanpa login</h3><p>Pindai QR <b>Logbook penelitian</b> (atau QR logbook di lab), masukkan nomor/kode pengajuan dan NIM, lalu check-in, pilih alat yang dipakai melalui <b>Pakai alat</b> (isi pencatatan pemakaian sesuai ketentuan), dan check-out. Alat yang tidak tercantum di pengajuan memerlukan kode izin insidentil dari laboran/pengelola (kecuali pengelola membuka aksesnya) dan ditandai <i>di luar pengajuan</i>. Bila kegiatan check-out otomatis karena jam layanan berakhir, lengkapi catatannya (hasil & foto) sebelum check-in berikutnya. Isian sebelumnya (kegiatan, lokasi, hasil, kendala, rencana, tujuan pemakaian alat) tampil sebagai pilihan yang tinggal diklik, sehingga tidak perlu mengetik ulang.</p>
     <h3>D9. Manual & SOP laboratorium</h3><p>Pindai QR <b>Manual & SOP laboratorium</b> atau buka menu <b>Manual & SOP</b> setelah masuk untuk membaca SOP penggunaan lab, alat, K3, keadaan darurat, dan limbah. SOP khusus alat juga tampil saat memindai QR code alat. SOP dapat diunduh sebagai PDF.</p>
     <h3>D8. Survei kepuasan</h3><p>Pindai QR <b>Survei kepuasan</b> di laboratorium (atau buka tautan dari pengelola), pilih peran dan layanan yang digunakan, beri nilai 1–5 untuk tujuh aspek layanan, tulis saran bila ada, lalu kirim. Tanpa login; nama boleh dikosongkan.</p>
     <h3>D4c. Pengajuan seminar proposal</h3><p>Pindai QR <b>Pengajuan seminar proposal</b> (alamat <b>?p=sempro</b>). Isi NIM, nama, email, HP, judul penelitian, tanggal & jam, tempat, dosen pembimbing, dan unggah draf proposal PDF yang telah disetujui pembimbing (batas ukuran tertera di formulir). Simpan kode pengajuan; gunakan tab <b>Cek status / unduh undangan</b> untuk melihat status dan mengunduh undangan setelah terbit. Pengelola dapat membatasi pengajuan hanya untuk NIM program studi tertentu atau mahasiswa yang terdaftar di laboratorium.</p>
@@ -5954,6 +6154,18 @@ function sdsEditor(x, d, after) {
     call('sdsSimpan', { kode: x ? x.kode : fd.kode, data, timpa: !!x }).then(z => { m.close(); SDS_CACHE = null; toast('SDS tersimpan.', 'ok'); after && after(z); }).catch(fail);
   };
 }
+function sdsKunci(v) { return String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\(.*?\)/g, ' ').replace(/[0-9.,%–-]+\s*%?/g, ' ').replace(/\b(p\.?a\.?|teknis|larutan|padat|kristal|anhidrat)\b/g, ' ').replace(/\bsodium\b/g, 'natrium').replace(/\bpotassium\b/g, 'kalium').replace(/ph/g, 'f').replace(/ch/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/q/g, 'k').replace(/x/g, 'ks').replace(/[^a-z]/g, ''); }
+function sdsJarak(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = []; for (let i = 0; i <= a.length; i++) { d[i] = [i]; for (let j = 1; j <= b.length; j++) d[i][j] = i ? Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) : j; } return d[a.length][b.length]; }
+function sdsTebak(nama, rows) {
+  const kt = sdsKunci(nama); if (kt.length < 4) return null;
+  let best = null, nilai = 0;
+  rows.forEach(x => [x.nama, x.en].concat(String(x.sin || '').split(/[,;]/)).forEach(c => {
+    const kc = sdsKunci(c); if (kc.length < 4) return;
+    const sk = kt === kc ? 4 : (kt.length >= 5 && kc.length >= 5 && (kt.indexOf(kc) === 0 || kc.indexOf(kt) === 0)) ? 3 : (kt.length >= 6 && sdsJarak(kt, kc) <= 2) ? 2 : (kc.length >= 7 && kt.indexOf(kc) >= 0) ? 1 : 0;
+    if (sk > nilai) { nilai = sk; best = x; }
+  }));
+  return best;
+}
 function sdsPilihBind(el, b) {
   const box = $('#bhf-sr', el); if (!box) return;
   const hid = $('[name=sdsRef]', el), info = $('#bhf-si', el), pn = $('#bhf-pn', el), pnk = $('#bhf-pnk', el);
@@ -5967,7 +6179,7 @@ function sdsPilihBind(el, b) {
     const cari = () => { const t = box.value.trim().toLowerCase(); return d.rows.find(x => label(x).toLowerCase() === t) || d.rows.find(x => x.kode.toLowerCase() === t); };
     const awal = d.rows.find(x => x.kode === hid.value); if (awal) box.value = label(awal); tunjuk(awal);
     if (!hid.value && $('[name=nama]', el)) { const nm = () => { if (hid.value || box.value) return; const t = $('[name=nama]', el).value.trim().toLowerCase(); if (t.length < 4) return;
-      const c = d.rows.find(x => x.nama.toLowerCase().indexOf(t) === 0 || x.en.toLowerCase() === t); if (c) info.innerHTML = `<a href="#" id="bhf-sg">${ic('sparkles')} Gunakan SDS: ${esc(c.nama)}?</a>`, icons(), $('#bhf-sg', el).onclick = e => { e.preventDefault(); box.value = label(c); terap(c); }; };
+      const c = sdsTebak(t, d.rows); if (c) info.innerHTML = `<a href="#" id="bhf-sg">${ic('sparkles')} Gunakan SDS: ${esc(c.nama)}?</a>`, icons(), $('#bhf-sg', el).onclick = e => { e.preventDefault(); box.value = label(c); terap(c); }; };
       $('[name=nama]', el).addEventListener('change', nm); }
     const terap = x => {
       hid.value = x ? x.kode : ''; tunjuk(x); if (!x) return;
@@ -6297,11 +6509,12 @@ function lbCheckin() {
     <button class="btn primary block">${ic('log-in')} Check-in sekarang</button></form></div>`;
   icons();
   if (prog) $('#lb-sesi').onchange = e => { const s = d.sesi.find(x => x.id === e.target.value); if (s && s.kelompok && s.kelompok !== d.kelompok) toast('Pada sesi ini Anda tercatat di ' + s.kelompok + '.'); };
+  pasangRef($('#lb-ci'), 'tujuan', (isianLokal(LB.nim).lbTujuan || []).concat(d.riwayat.map(x => x.tujuan)), 'Tujuan sebelumnya');
   $('#lb-ci').onsubmit = e => {
     e.preventDefault();
-    const f = formData(e.target), btn = $('button', e.target); btn.disabled = true;
+    const f = formData(e.target), btn = $('button.primary', e.target) || $('button', e.target); btn.disabled = true;
     call('logbookCheckin', { t: LB.t, kode: LB.kode, nim: LB.nim, kegiatanId: f.kegiatanId || '', tujuan: f.tujuan })
-      .then(() => { toast('Check-in tercatat. Selamat praktikum!', 'ok'); return lbMuat(); }).catch(er => { btn.disabled = false; fail(er); });
+      .then(() => { isianLokalSimpan(LB.nim, { lbTujuan: f.tujuan }); toast('Check-in tercatat. Selamat praktikum!', 'ok'); return lbMuat(); }).catch(er => { btn.disabled = false; fail(er); });
   };
 }
 function lbAktif() {
@@ -6350,6 +6563,8 @@ function lbFormCheckout(a0, lengkapi) {
     ${fld('Catatan (opsional)', inp('catatan', '', { ph: 'mis. anggota yang izin, alat bermasalah' }))}
     <div class="row">${lengkapi ? '' : '<button type="button" class="btn" id="lb-fcx">Batal</button>'}<button class="btn primary grow">${ic(lengkapi ? 'check-check' : 'log-out')} ${lengkapi ? 'Simpan & lengkapi check-out' : 'Check-out sekarang'}</button></div></form></div>`;
   icons(); lbAktivitasBind(box);
+  pasangRef(box, 'ringkasan', isianLokal(LB.nim).lbRingkasan || [], 'Uraian sebelumnya');
+  const hd = $('.lb-hadir', box); if (hd) { hd.insertAdjacentHTML('beforebegin', `<button type="button" class="btn xs mb" id="lb-hall">${ic('check-check')} Centang semua anggota</button>`); $('#lb-hall', box).onclick = () => $$('[name=hadir]', box).forEach(c => c.checked = true); icons(); }
   const fk = lbFotoBind(box, 'lb-fck', maks), ft = lbFotoBind(box, 'lb-fct', 2);
   if (!lengkapi) box.scrollIntoView({ behavior: 'smooth' });
   if ($('#lb-fcx')) $('#lb-fcx').onclick = () => box.innerHTML = '';
@@ -6362,7 +6577,7 @@ function lbFormCheckout(a0, lengkapi) {
     btn.disabled = true; btn.innerHTML = 'Mengunggah ' + (fk.length + ft.length) + ' foto…';
     const lbl = lengkapi ? ic('check-check') + ' Simpan & lengkapi check-out' : ic('log-out') + ' Check-out sekarang';
     call('logbookCheckout', { t: LB.t, kode: LB.kode, nim: LB.nim, logId: a.id, aktivitas: lbTerpilih(e.target, 'aktivitas'), ringkasan: f.ringkasan, hadir: lbTerpilih(e.target, 'hadir'), catatan: f.catatan, fotoKegiatan: fk, fotoTim: ft })
-      .then(r => {
+      .then(r => { isianLokalSimpan(LB.nim, { lbRingkasan: f.ringkasan });
         toast(lengkapi ? 'Check-out dilengkapi. Kelompok dapat check-in kembali.' : 'Check-out tercatat. Terima kasih!', 'ok');
         return lbMuat().then(() => { $('#lb-utama').insertAdjacentHTML('afterbegin', alertBox('ok', (lengkapi ? 'Catatan tanggal ' + tgl(r.tanggal) + ' (check-out otomatis ' + lbJam(r.checkoutAt) + ') sudah dilengkapi' : 'Check-out pukul ' + lbJam(r.checkoutAt)) + ' · ' + r.hadir.length + ' dari ' + r.anggota.length + ' anggota hadir. Kegiatan tercatat pada riwayat kelompok.', lengkapi ? 'Check-out dilengkapi' : 'Praktikum hari ini selesai')); icons(); });
       }).catch(er => { btn.disabled = false; btn.innerHTML = lbl; icons(); fail(er); });
@@ -7330,6 +7545,7 @@ function penelitianPanel(box, ctx, oo) {
       const gt = () => { $('#pn-tbl', ak).innerHTML = tambahan.map((t, i) => `<span class="chip aktif">${esc(t)} <button type="button" data-tr="${i}" class="chip-x">×</button></span>`).join(' '); $$('[data-tr]', ak).forEach(b => b.onclick = () => { tambahan.splice(+b.dataset.tr, 1); gt(); }); };
       $('#pn-tbb', ak).onclick = () => { const v2 = $('#pn-tb', ak).value.trim(); if (v2) { tambahan.push(v2); $('#pn-tb', ak).value = ''; gt(); } };
       const foto = lbFotoBind(ak, 'pn-foto', d.maksFoto);
+      pnRefCheckoutPasang(ak, d.riwayat, a.id);
       const nimP = String(p.nim).toUpperCase(), alatA = a.alat || [];
       $('#pn-pakai', ak).onclick = () => pilihAlatPenelitian(Object.assign({ aksesLuar: d.aksesLuar }, p), kode => pakaiAlatOverlay(kode, { nim: nimP, kategori: ['Penelitian', 'Pengujian Layanan', 'Pengabdian', 'Lainnya'].indexOf(p.kategori) >= 0 ? p.kategori : 'Penelitian', logId: a.id, selesai: muat }));
       pnAlatBind(ak, nimP, alatA, muat);
@@ -7351,9 +7567,10 @@ function penelitianPanel(box, ctx, oo) {
     const rencana = [];
     ak.innerHTML = `<div class="card mb"><h3>${ic('log-in')} Check-in penelitian — ${esc(d.hari)}</h3>${d.sudahHariIni ? '<p class="small muted">Anda sudah check-out hari ini. Check-in lagi bila memulai kegiatan baru.</p>' : ''}
       ${d.co && d.co.lewat ? alertBox('info', 'Layanan laboratorium hari ini berakhir pukul ' + d.co.batas.replace(':', '.') + ' (check-out otomatis). Check-in untuk kegiatan di laboratorium tidak dapat dilakukan lagi hari ini; kegiatan di lapangan/lainnya tetap dapat dicatat.') : d.co && d.co.batas ? `<p class="xs muted">${ic('alarm-clock')} Kegiatan di laboratorium ${esc(coTeks(d.co).toLowerCase())}.</p>` : ''}
-      <form id="pn-ci"><div class="grid g2">${fld('Lokasi kegiatan', `<select name="lokasiJenis" id="pn-lj">${opt(['Laboratorium', 'Lapangan', 'Lainnya'].map(x => ({ v: x, l: x })), 'Laboratorium')}</select>`, { req: 1 })}${fld('Keterangan lokasi', inp('lokasiKet', '', { ph: 'mis. Ruang Sifat Fisik / Hutan rakyat Desa X' }))}</div>
+      <form id="pn-ci"><div class="grid g2">${fld('Lokasi kegiatan', `<select name="lokasiJenis" id="pn-lj">${opt(['Laboratorium', 'Lapangan', 'Lainnya'].map(x => ({ v: x, l: x })), 'Laboratorium')}</select>`, { req: 1 })}${fld('Keterangan lokasi', inp('lokasiKet', '', { ph: 'mis. Ruang Sifat Fisik / Hutan rakyat Desa X' }))}</div>${pnRefLokasiHtml(d)}
       <div class="b small">Kegiatan yang akan dikerjakan hari ini <span style="color:#dc2626">*</span></div>
       <div class="pn-sug">${d.kegiatan.map(k => `<button type="button" class="chip" data-sg="${esc(k)}">+ ${esc(k)}</button>`).join('')}</div>
+      ${pnRefCheckinHtml(d, d.kegiatan)}
       <div class="row mt" style="gap:6px"><input id="pn-rk" placeholder="Tulis kegiatan, mis. Mengukur dimensi 30 sampel" style="max-width:460px"><button type="button" class="btn sm" id="pn-rkb">${ic('plus')} Tambah</button></div>
       <ol id="pn-rl" class="pn-rl"></ol>
       <button class="btn primary block lg mt">${ic('log-in')} Check-in</button></form></div>`;
@@ -7361,6 +7578,8 @@ function penelitianPanel(box, ctx, oo) {
     const gr = () => { $('#pn-rl', ak).innerHTML = rencana.map((t, i) => `<li>${esc(t)} <button type="button" class="btn xs ghost danger" data-rr="${i}">${ic('x')}</button></li>`).join(''); icons(); $$('[data-rr]', ak).forEach(b => b.onclick = () => { rencana.splice(+b.dataset.rr, 1); gr(); }); };
     const tambah = t => { t = String(t || '').trim(); if (t && rencana.indexOf(t) < 0) { rencana.push(t); gr(); } };
     $$('[data-sg]', ak).forEach(b => b.onclick = () => tambah(b.dataset.sg));
+    if ($('#pn-ulang', ak)) $('#pn-ulang', ak).onclick = () => { const last = d.riwayat.slice().sort((x, y) => x.checkinAt < y.checkinAt ? 1 : -1).find(x => (x.rencana || []).length); (last.rencana || []).forEach(r => tambah(r.t)); };
+    $$('[data-lok]', ak).forEach(b => b.onclick = () => { const v = b.dataset.lok, i = v.indexOf(' — '), j = i >= 0 ? v.slice(0, i) : v, k = i >= 0 ? v.slice(i + 3) : ''; const sel = $('#pn-lj', ak); if ($$('option', sel).some(o => o.value === j)) sel.value = j; $('[name=lokasiKet]', ak).value = k; });
     $('#pn-rkb', ak).onclick = () => { tambah($('#pn-rk', ak).value); $('#pn-rk', ak).value = ''; };
     $('#pn-rk', ak).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('#pn-rkb', ak).click(); } };
     $('#pn-ci', ak).onsubmit = e => {
@@ -9977,6 +10196,7 @@ function pnLengkapiBind(ak, L, d, ctx, muat) {
   const gt = () => { $('#pn-tbl', ak).innerHTML = tambahan.map((t, i) => `<span class="chip aktif">${esc(t)} <button type="button" data-tr="${i}" class="chip-x">×</button></span>`).join(' '); $$('[data-tr]', ak).forEach(b => b.onclick = () => { tambahan.splice(+b.dataset.tr, 1); gt(); }); };
   $('#pn-tbb', ak).onclick = () => { const v2 = $('#pn-tb', ak).value.trim(); if (v2) { tambahan.push(v2); $('#pn-tb', ak).value = ''; gt(); } };
   const foto = lbFotoBind(ak, 'pn-foto', d.maksFoto);
+  pnRefCheckoutPasang(ak, d.riwayat, L.id);
   $('#pn-co', ak).onsubmit = e => {
     e.preventDefault();
     if (!foto.length) return toast('Unggah minimal 1 foto dokumentasi.', 'err');
@@ -9993,7 +10213,7 @@ VIEWS.bahan = async v => {
   let d = await call('bahanList', {});
   const F = { q: '', kat: '', st: '' };
   v.innerHTML = `<div class="page-h"><div><h1>Stok Bahan Laboratorium</h1><p>Daftar bahan habis pakai, bahan kimia, dan bahan praktikum beserta stoknya. Stok bertambah otomatis dari <b>penerimaan bahan</b> pada Pengajuan Bahan, dan berkurang saat pemakaian dicatat.</p></div>
-    <div class="row"><button class="btn" id="bh-ck">${ic('printer')} Cetak / PDF</button><button class="btn" id="bh-csv">${ic('download')} CSV</button><button class="btn" id="bh-rw">${ic('history')} Riwayat mutasi</button><button class="btn" data-go2="pengajuanbahan">${ic('clipboard-list')} Pengajuan bahan</button>${d.rows.some(x => /^BHN-\d+$/.test(x.kode)) ? `<button class="btn" id="bh-kd" title="Ganti kode lama BHN-xxx menjadi kode bermakna">${ic('wand-sparkles')} Rapikan kode</button>` : ''}<button class="btn primary" id="bh-add">${ic('plus')} Tambah bahan</button></div></div>
+    <div class="row"><button class="btn" id="bh-ck">${ic('printer')} Cetak / PDF</button><button class="btn" id="bh-csv">${ic('download')} CSV</button><button class="btn" id="bh-rw">${ic('history')} Riwayat mutasi</button><button class="btn" data-go2="pengajuanbahan">${ic('clipboard-list')} Pengajuan bahan</button>${d.rows.some(x => /^BHN-\d+$/.test(x.kode)) ? `<button class="btn" id="bh-kd" title="Ganti kode lama BHN-xxx menjadi kode bermakna">${ic('wand-sparkles')} Rapikan kode</button>` : ''}<button class="btn" id="bh-kat">${ic('library')} Katalog bahan</button><button class="btn primary" id="bh-add">${ic('plus')} Tambah bahan</button></div></div>
     <div id="bh-st"></div><div class="card mb mt2"><div class="lf-bar"><div class="pl-cari" style="flex:1;min-width:200px">${ic('search')}<input id="bh-q" placeholder="Cari nama, kode, spesifikasi…"></div>
       <select id="bh-k" style="width:auto">${opt(d.kategori, '', 'Semua kategori')}</select><select id="bh-s" style="width:auto">${opt([{ v: 'HABIS', l: 'Habis' }, { v: 'MENIPIS', l: 'Menipis' }, { v: 'KURANG', l: 'Habis + menipis' }, { v: 'AMAN', l: 'Aman' }], '', 'Semua status')}</select></div></div>
     <div id="bh-t"></div>`;
@@ -10022,6 +10242,7 @@ VIEWS.bahan = async v => {
   $('#bh-q', v).oninput = e => { F.q = e.target.value; gambar(); };
   $('#bh-k', v).onchange = e => { F.kat = e.target.value; gambar(); };
   $('#bh-s', v).onchange = e => { F.st = e.target.value; gambar(); };
+  if ($('#bh-kat')) $('#bh-kat').onclick = () => katalogModal('bahan', () => go('bahan'));
   $('#bh-add', v).onclick = () => bahanForm(null, d, muat);
   if ($('#bh-kd', v)) $('#bh-kd', v).onclick = () => call('bahanKodeRapikan', {}).then(r => {
     const m = modal({ title: 'Rapikan kode bahan', size: 'lg', body: `<p class="small">${r.n} bahan masih memakai kode lama <b>BHN-xxx</b>. Kode baru disusun dari <b>kelompok</b> (K = bahan kimia, H = habis pakai, KB = kayu & bahan baku, PR = perekat & resin, G = alat gelas, PS = pelumas & suku cadang, APD, L = lainnya) + <b>singkatan nama</b> + <b>nomor urut</b>. Bila label kode sudah ditempel di botol/lemari, cetak ulang label setelah ini.</p>
